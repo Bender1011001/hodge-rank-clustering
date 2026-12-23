@@ -8,13 +8,13 @@ The useful finding is narrower: Cycle 2 produced a historically positive, concen
 
 ## 1. Cycle objective
 
-The objective was to test whether the historically positive strict NHL Hodge-vs-market pocket survived frozen chronological validation, NHL odds quarantine, conservative decimal-odds return haircuts, and identical-game market baselines. The pre-registration explicitly framed the work as historical quantitative validation, not live betting, account automation, or betting advice. Source: [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:5).
+The objective was to test whether the historically positive strict NHL Hodge-vs-market pocket survived frozen chronological validation, NHL odds quarantine, conservative decimal-odds return haircuts, and identical-game market baselines. The pre-registration explicitly framed the work as historical quantitative validation, not live betting, account automation, or betting advice. Source: [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L5).
 
 ## 2. What was done and what was frozen
 
 What was done:
 
-1. Confirmed that the frozen Cycle 2 pre-registration artifacts existed before the result summary: [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:1) and [`scratch/nhl_cycle2_preregistration.json`](scratch/nhl_cycle2_preregistration.json:1).
+1. Confirmed that the frozen Cycle 2 pre-registration artifacts existed before the result summary: [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L1) and [`scratch/nhl_cycle2_preregistration.json`](nhl_cycle2_preregistration.json#L1).
 2. Summarized the existing walk-forward runner, tests, results, baselines, slippage outputs, and concentration outputs.
 3. Recorded the critic verdict as a frozen-rule failure, not a sportsbook-edge proof.
 4. Converted the highest-value follow-up into one bounded Cycle 3 seed.
@@ -23,33 +23,33 @@ Frozen before evaluation:
 
 | Area | Frozen rule | Evidence |
 |---|---|---|
-| Population | NHL-only, two-way moneyline, completed games after quarantine and sufficient prior history. | [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:9) |
-| Quarantine | Exclude malformed teams, scores, prices, duplicates, impossible raw-American pairs when raw columns exist, and overround outside the frozen range. | [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:16) |
-| Replay | Chronological no-future feature generation, 300-game warmup, 760-game rolling training window, same-date games added only after slate prediction. | [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:31) |
-| Threshold grid | Hodge edge thresholds 0.15, 0.18, 0.20, 0.25 and EV thresholds 0.05, 0.08, 0.10. | [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:50) |
-| Selection | Select thresholds on prior tune seasons only, require at least 50 tune bets, then apply once to the next untouched test season. | [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:57) |
-| Staking and haircuts | Flat start-of-day bankroll staking with same-day exposure cap; evaluate zero, one, two, and three percent return haircuts. | [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:72) |
-| Baselines | Same-game market favorite, underdog, home, away, Hodge-only, contrarian, market-only calibration if feasible, and odds-band matched random controls. | [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:80) |
-| Success gates | Positive one-percent yield, non-negative two-percent yield, majority baseline wins, enough windows, at least two positive windows, no excessive concentration, and acceptable drawdown versus market baseline. | [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:109) |
+| Population | NHL-only, two-way moneyline, completed games after quarantine and sufficient prior history. | [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L9) |
+| Quarantine | Exclude malformed teams, scores, prices, duplicates, impossible raw-American pairs when raw columns exist, and overround outside the frozen range. | [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L16) |
+| Replay | Chronological no-future feature generation, 300-game warmup, 760-game rolling training window, same-date games added only after slate prediction. | [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L31) |
+| Threshold grid | Hodge edge thresholds 0.15, 0.18, 0.20, 0.25 and EV thresholds 0.05, 0.08, 0.10. | [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L50) |
+| Selection | Select thresholds on prior tune seasons only, require at least 50 tune bets, then apply once to the next untouched test season. | [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L57) |
+| Staking and haircuts | Flat start-of-day bankroll staking with same-day exposure cap; evaluate zero, one, two, and three percent return haircuts. | [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L72) |
+| Baselines | Same-game market favorite, underdog, home, away, Hodge-only, contrarian, market-only calibration if feasible, and odds-band matched random controls. | [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L80) |
+| Success gates | Positive one-percent yield, non-negative two-percent yield, majority baseline wins, enough windows, at least two positive windows, no excessive concentration, and acceptable drawdown versus market baseline. | [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L109) |
 
 ## 3. Files changed or inspected
 
 Written in this report cycle:
 
-- [`scratch/nhl_cycle2_final_report.md`](scratch/nhl_cycle2_final_report.md)
+- [`scratch/nhl_cycle2_final_report.md`](nhl_cycle2_final_report.md)
 
 Primary artifacts inspected and summarized:
 
-- [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md)
-- [`scratch/nhl_cycle2_preregistration.json`](scratch/nhl_cycle2_preregistration.json)
-- [`scratch/nhl_cycle2_walkforward.py`](scratch/nhl_cycle2_walkforward.py)
-- [`scratch/test_nhl_cycle2_walkforward.py`](scratch/test_nhl_cycle2_walkforward.py)
-- [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json)
-- [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md)
-- [`scratch/nhl_cycle2_concentration.json`](scratch/nhl_cycle2_concentration.json)
-- [`scratch/nhl_cycle2_baselines.csv`](scratch/nhl_cycle2_baselines.csv)
-- [`scratch/nhl_cycle2_slippage.csv`](scratch/nhl_cycle2_slippage.csv)
-- [`context.md`](context.md:89)
+- [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md)
+- [`scratch/nhl_cycle2_preregistration.json`](nhl_cycle2_preregistration.json)
+- [`scratch/nhl_cycle2_walkforward.py`](nhl_cycle2_walkforward.py)
+- [`scratch/test_nhl_cycle2_walkforward.py`](test_nhl_cycle2_walkforward.py)
+- [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json)
+- [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md)
+- [`scratch/nhl_cycle2_concentration.json`](nhl_cycle2_concentration.json)
+- [`scratch/nhl_cycle2_baselines.csv`](nhl_cycle2_baselines.csv)
+- [`scratch/nhl_cycle2_slippage.csv`](nhl_cycle2_slippage.csv)
+- unpublished project notes
 
 ## 4. Commands and checks run
 
@@ -57,10 +57,10 @@ The report-writing pass did not rerun the walk-forward experiment. It summarized
 
 | Check | Recorded command/action | Evidence |
 |---|---|---|
-| Red test before implementation | Python test runner against [`scratch/test_nhl_cycle2_walkforward.py`](scratch/test_nhl_cycle2_walkforward.py) failed with missing module, confirming the expected red state. | [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:21) |
-| Post-implementation unit check | Python test runner against [`scratch/test_nhl_cycle2_walkforward.py`](scratch/test_nhl_cycle2_walkforward.py) after implementation. | [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:22) |
-| Walk-forward run | Python runner against [`scratch/nhl_cycle2_walkforward.py`](scratch/nhl_cycle2_walkforward.py). | [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:23) |
-| Compile check | Python compile check over [`scratch/nhl_cycle2_walkforward.py`](scratch/nhl_cycle2_walkforward.py) and [`scratch/test_nhl_cycle2_walkforward.py`](scratch/test_nhl_cycle2_walkforward.py). | [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:24) |
+| Red test before implementation | Python test runner against [`scratch/test_nhl_cycle2_walkforward.py`](test_nhl_cycle2_walkforward.py) failed with missing module, confirming the expected red state. | [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L21) |
+| Post-implementation unit check | Python test runner against [`scratch/test_nhl_cycle2_walkforward.py`](test_nhl_cycle2_walkforward.py) after implementation. | [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L22) |
+| Walk-forward run | Python runner against [`scratch/nhl_cycle2_walkforward.py`](nhl_cycle2_walkforward.py). | [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L23) |
+| Compile check | Python compile check over [`scratch/nhl_cycle2_walkforward.py`](nhl_cycle2_walkforward.py) and [`scratch/test_nhl_cycle2_walkforward.py`](test_nhl_cycle2_walkforward.py). | [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L24) |
 
 ## 5. Evidence summary
 
@@ -68,37 +68,37 @@ The report-writing pass did not rerun the walk-forward experiment. It summarized
 
 | Return haircut | Bets | Wins | Win rate | Unit yield | Max drawdown | Source |
 |---:|---:|---:|---:|---:|---:|---|
-| Zero percent | 325 | 182 | 56.00% | 7.23% | 11.91% | [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:52) |
-| One percent | 325 | 182 | 56.00% | 6.72% | 12.28% | [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:53) |
-| Two percent | 325 | 182 | 56.00% | 6.21% | 12.66% | [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:54) |
-| Three percent | 325 | 182 | 56.00% | 5.70% | 13.03% | [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:55) |
+| Zero percent | 325 | 182 | 56.00% | 7.23% | 11.91% | [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L52) |
+| One percent | 325 | 182 | 56.00% | 6.72% | 12.28% | [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L53) |
+| Two percent | 325 | 182 | 56.00% | 6.21% | 12.66% | [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L54) |
+| Three percent | 325 | 182 | 56.00% | 5.70% | 13.03% | [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L55) |
 
 ### Window and baseline summary
 
 | Metric | Result | Evidence |
 |---|---:|---|
-| Completed windows | 7 | [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1825) |
-| Positive windows after one-percent haircut | 5 | [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1827) |
-| Beat best market baseline windows | 4 of 7 | [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1817) |
-| Beat odds-band random-control mean windows | 6 of 7 | [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1817) |
-| Selected threshold pair | Edge 0.15 and EV 0.05 in all completed windows | [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1821) |
+| Completed windows | 7 | [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1825) |
+| Positive windows after one-percent haircut | 5 | [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1827) |
+| Beat best market baseline windows | 4 of 7 | [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1817) |
+| Beat odds-band random-control mean windows | 6 of 7 | [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1817) |
+| Selected threshold pair | Edge 0.15 and EV 0.05 in all completed windows | [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1821) |
 
 ### Concentration summary
 
 | Slice | Top contributor | Profit share | Interpretation | Evidence |
 |---|---|---:|---|---|
-| Season | NHL 2021 | 41.25% | Below the frozen 60% single-season failure threshold, but still a large regime contribution. | [`scratch/nhl_cycle2_concentration.json`](scratch/nhl_cycle2_concentration.json:4) |
-| Odds band | 1.75 to 2.00 | 61.44% | Strong mid-odds dependence; below the 80% concentration gate but central to Cycle 3. | [`scratch/nhl_cycle2_concentration.json`](scratch/nhl_cycle2_concentration.json:69) |
-| Side | Home | 80.679% | Fails the frozen concentration gate. | [`scratch/nhl_cycle2_concentration.json`](scratch/nhl_cycle2_concentration.json:114) |
-| Team | Winnipeg | 41.40% | Not a gate failure alone, but too large to ignore. | [`scratch/nhl_cycle2_concentration.json`](scratch/nhl_cycle2_concentration.json:136) |
+| Season | NHL 2021 | 41.25% | Below the frozen 60% single-season failure threshold, but still a large regime contribution. | [`scratch/nhl_cycle2_concentration.json`](nhl_cycle2_concentration.json#L4) |
+| Odds band | 1.75 to 2.00 | 61.44% | Strong mid-odds dependence; below the 80% concentration gate but central to Cycle 3. | [`scratch/nhl_cycle2_concentration.json`](nhl_cycle2_concentration.json#L69) |
+| Side | Home | 80.679% | Fails the frozen concentration gate. | [`scratch/nhl_cycle2_concentration.json`](nhl_cycle2_concentration.json#L114) |
+| Team | Winnipeg | 41.40% | Not a gate failure alone, but too large to ignore. | [`scratch/nhl_cycle2_concentration.json`](nhl_cycle2_concentration.json#L136) |
 
 ### Frozen rule evaluation
 
-The positive gates passed: enough eligible windows, enough positive windows, positive one-percent aggregate yield, non-negative two-percent aggregate yield, and majority wins versus both best market baseline and random-control mean. Source: [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1824).
+The positive gates passed: enough eligible windows, enough positive windows, positive one-percent aggregate yield, non-negative two-percent aggregate yield, and majority wins versus both best market baseline and random-control mean. Source: [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1824).
 
-The failure gates also triggered: the no-dominant-slice gate failed, and the selected max drawdown comparison against the best market baseline failed. Source: [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1833).
+The failure gates also triggered: the no-dominant-slice gate failed, and the selected max drawdown comparison against the best market baseline failed. Source: [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1833).
 
-Final label: **failure** with **medium** confidence. Source: [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1837).
+Final label: **failure** with **medium** confidence. Source: [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1837).
 
 ## 6. Why Cycle 2 failed despite positive aggregate returns
 
@@ -114,9 +114,9 @@ The threshold behavior also weakens the interpretation. Every completed fold sel
 
 ### Allowed claims
 
-- Cycle 2 had frozen pre-registration artifacts before evaluation: [`scratch/nhl_cycle2_preregistration.md`](scratch/nhl_cycle2_preregistration.md:1) and [`scratch/nhl_cycle2_preregistration.json`](scratch/nhl_cycle2_preregistration.json:1).
-- The historical selected NHL bets were positive in aggregate after one-percent and two-percent return haircuts: [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:48).
-- The frozen Cycle 2 success criteria failed because of concentration and drawdown gates: [`scratch/nhl_cycle2_walkforward_results.json`](scratch/nhl_cycle2_walkforward_results.json:1833).
+- Cycle 2 had frozen pre-registration artifacts before evaluation: [`scratch/nhl_cycle2_preregistration.md`](nhl_cycle2_preregistration.md#L1) and [`scratch/nhl_cycle2_preregistration.json`](nhl_cycle2_preregistration.json#L1).
+- The historical selected NHL bets were positive in aggregate after one-percent and two-percent return haircuts: [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L48).
+- The frozen Cycle 2 success criteria failed because of concentration and drawdown gates: [`scratch/nhl_cycle2_walkforward_results.json`](nhl_cycle2_walkforward_results.json#L1833).
 - The result is a historically positive, concentration-failed anomaly worth one bounded diagnostic cycle.
 
 ### Disallowed claims
@@ -124,7 +124,7 @@ The threshold behavior also weakens the interpretation. Every completed fold sel
 - Do not claim this proves the system can beat sportsbooks.
 - Do not claim the strategy is live-tradable, executable at archived odds, or suitable for automated betting.
 - Do not claim the raw-American impossible-pair quarantine was fully validated; the normalized source lacked raw American columns for that check.
-- Do not claim market-only expected-value calibration was completed; it was skipped as not feasible from closing odds alone in this artifact set. Source: [`scratch/nhl_cycle2_experiment_report.md`](scratch/nhl_cycle2_experiment_report.md:76).
+- Do not claim market-only expected-value calibration was completed; it was skipped as not feasible from closing odds alone in this artifact set. Source: [`scratch/nhl_cycle2_experiment_report.md`](nhl_cycle2_experiment_report.md#L76).
 - Do not use the excluded incomplete 2022 to 2023 season as validation support.
 - Do not market the result as betting advice, a guaranteed edge, or a deployable bot.
 

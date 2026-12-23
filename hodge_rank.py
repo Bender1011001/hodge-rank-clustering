@@ -10,12 +10,25 @@ import scipy.sparse as sp
 from scipy.sparse.linalg import lsqr
 from sklearn.neighbors import NearestNeighbors
 
+
 class TrueHodgeRankClustering:
     """
     Topological clustering via Discrete Hodge Decomposition on asymmetric
     rank flows.
     """
-    def __init__(self, k=44, min_core=5, tau=0.22, pct=93.2, k_d=5, pct_density=80.0, flow_type=0, beta=1.0, saddle_type=0):
+
+    def __init__(
+        self,
+        k=44,
+        min_core=5,
+        tau=0.22,
+        pct=93.2,
+        k_d=5,
+        pct_density=80.0,
+        flow_type=0,
+        beta=1.0,
+        saddle_type=0,
+    ):
         self.k = k
         self.min_core = min_core
         self.tau = tau
@@ -31,40 +44,75 @@ class TrueHodgeRankClustering:
         Compute Hodge decomposition and return cluster labels.
         Exactly one of X (features) or D (distance matrix) must be provided.
         """
-        if X is None and D is None:
-            raise ValueError("Provide either X or D.")
-        
-        # --- Graph Construction & k-core Pruning ---
-        if D is not None:
-            n = D.shape[0]
-            ranks = {}
-            core_dists = np.zeros(n)
-            for i in range(n):
-                sorted_idx = np.argsort(D[i, :])
-                sorted_idx = sorted_idx[sorted_idx != i]
-                for rank, j in enumerate(sorted_idx[:self.k]):
-                    ranks[(i, j)] = rank + 1
-                core_dists[i] = D[i, sorted_idx[self.k_d - 1]]
-        else:
-            n = X.shape[0]
-            max_neighbors = max(self.k, self.k_d)
-            nbrs = NearestNeighbors(n_neighbors=max_neighbors + 1).fit(X)
-            dists, indices = nbrs.kneighbors(X)
-            ranks = {}
-            for i in range(n):
-                for rank, j in enumerate(indices[i, 1:self.k+1]):
-                    ranks[(i, j)] = rank + 1
-            core_dists = dists[:, self.k_d]
+        self.core_nodes = np.empty(0, dtype=int)
+        self.edges = []
+        self.num_triangles = 0
+        self.potential = np.empty(0)
+        self.F_grad, self.F_curl, self.F_harm = (np.empty(0) for _ in range(3))
+        if (X is None) == (D is None):
+            raise ValueError("Provide exactly one of X (features) or D (distances).")
+        for key in ("k", "k_d", "min_core"):
+            value = getattr(self, key)
+            minimum = 0 if key == "min_core" else 1
+            if not isinstance(value, (int, np.integer)) or value < minimum:
+                raise ValueError(f"{key} must be an integer of at least {minimum}, got {value!r}.")
+        for key in ("pct", "pct_density"):
+            value = getattr(self, key)
+            if not 0 <= value <= 100:
+                raise ValueError(f"{key} must be between 0 and 100, got {value!r}.")
 
-        if self.pct_density < 100.0:
-            density_thresh = np.percentile(core_dists, self.pct_density)
-            dense_mask = core_dists <= density_thresh
+        if D is not None:
+            D = np.asarray(D)
+            if (
+                D.ndim != 2
+                or D.shape[0] < 2
+                or D.shape[0] != D.shape[1]
+                or np.isnan(D).any()
+                or np.isneginf(D).any()
+            ):
+                raise ValueError(
+                    "D must be a square matrix of size at least two with finite distances or +inf for missing edges."
+                )
+            n = D.shape[0]
         else:
-            dense_mask = np.ones(n, dtype=bool)
+            X = np.asarray(X)
+            if X.ndim != 2 or X.shape[0] < 2 or X.shape[1] < 1 or not np.isfinite(X).all():
+                raise ValueError(
+                    "X must be a finite 2D feature matrix with at least two rows and one column."
+                )
+            n = X.shape[0]
+
+        # A point cannot have more than n - 1 neighbors. Exclude self even at ties.
+        k, k_d = min(self.k, n - 1), min(self.k_d, n - 1)
+        ranks = {}
+        if D is not None:
+            core_dists = np.full(n, np.inf)
+            for i in range(n):
+                order = np.argsort(D[i])
+                candidates = order[(order != i) & np.isfinite(D[i, order])]
+                for rank, j in enumerate(candidates[:k]):
+                    ranks[(i, j)] = rank + 1
+                if len(candidates) >= k_d:
+                    core_dists[i] = D[i, candidates[k_d - 1]]
+        else:
+            neighbors = NearestNeighbors(n_neighbors=max(k, k_d)).fit(X)
+            # A query against the fitted data excludes each sample's own index.
+            dists, indices = neighbors.kneighbors()
+            for i in range(n):
+                for rank, j in enumerate(indices[i, :k]):
+                    ranks[(i, j)] = rank + 1
+            core_dists = dists[:, k_d - 1]
+
+        dense_mask = np.ones(n, dtype=bool)
+        if self.pct_density < 100:
+            finite = core_dists[np.isfinite(core_dists)]
+            if not len(finite):
+                return np.full(n, -1)
+            dense_mask = core_dists <= np.percentile(finite, self.pct_density)
 
         deg = np.zeros(n, dtype=int)
         adj = {i: set() for i in range(n)}
-        for (i, j) in ranks.keys():
+        for i, j in ranks.keys():
             if dense_mask[i] and dense_mask[j]:
                 if i < j and (j, i) in ranks:
                     adj[i].add(j)
@@ -118,7 +166,7 @@ class TrueHodgeRankClustering:
             d1.extend([-1.0, 1.0])
 
         B1 = sp.csr_matrix((d1, (r1, c1)), shape=(num_v, num_e))
-        
+
         # B2 Triangle Enumeration
         r2, c2, d2 = [], [], []
         t_idx = 0
@@ -158,10 +206,12 @@ class TrueHodgeRankClustering:
 
         parent = np.arange(num_v)
         sink_potential = p_norm.copy()
+
         def find(i):
-            if parent[i] == i: return i
-            parent[i] = find(parent[i])
-            return parent[i]
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
 
         sorted_nodes = np.argsort(-p_norm)
         visited = np.zeros(num_v, dtype=bool)
@@ -172,7 +222,11 @@ class TrueHodgeRankClustering:
                     root_u, root_v = find(u), find(v)
                     if root_u != root_v:
                         p_saddle = p_norm[u]
-                        low, high = (root_u, root_v) if sink_potential[root_u] < sink_potential[root_v] else (root_v, root_u)
+                        low, high = (
+                            (root_u, root_v)
+                            if sink_potential[root_u] < sink_potential[root_v]
+                            else (root_v, root_u)
+                        )
                         diff_pot = sink_potential[low] - p_saddle
                         if self.saddle_type == 0:
                             merge = diff_pot < self.tau
@@ -197,37 +251,31 @@ class TrueHodgeRankClustering:
         labels = np.full(n, -1)
         for local_id, global_id in enumerate(core_nodes):
             labels[global_id] = cluster_labels_local[local_id]
-        
+
         noise_idx = np.where(labels == -1)[0]
-        core_set = set(core_nodes)
-        
+
         # Calculate cluster-specific thresholds if self.pct < 100
         noise_to_core = {}
         cluster_dists = {}
-        
-        for i in noise_idx:
+
+        # Find the closest retained node, even if the original k neighbors were pruned.
+        if D is None and len(noise_idx):
+            closest = NearestNeighbors(n_neighbors=1).fit(X[core_nodes])
+            distances, columns = closest.kneighbors(X[noise_idx])
+        for row, i in enumerate(noise_idx):
             if D is not None:
-                sorted_targets = np.argsort(D[i, :])
-                for target in sorted_targets[sorted_targets != i]:
-                    if target in core_set:
-                        lbl = labels[target]
-                        dist = D[i, target]
-                        noise_to_core[i] = (target, lbl, dist)
-                        if lbl not in cluster_dists:
-                            cluster_dists[lbl] = []
-                        cluster_dists[lbl].append(dist)
-                        break
+                column = np.argmin(D[i, core_nodes])
+                target = core_nodes[column]
+                dist = D[i, target]
+                if not np.isfinite(dist):
+                    continue
             else:
-                for idx, target in enumerate(indices[i, 1:]):
-                    if target in core_set:
-                        lbl = labels[target]
-                        dist = dists[i, 1 + idx]
-                        noise_to_core[i] = (target, lbl, dist)
-                        if lbl not in cluster_dists:
-                            cluster_dists[lbl] = []
-                        cluster_dists[lbl].append(dist)
-                        break
-                        
+                target = core_nodes[columns[row, 0]]
+                dist = distances[row, 0]
+            label = labels[target]
+            noise_to_core[i] = (target, label, dist)
+            cluster_dists.setdefault(label, []).append(dist)
+
         thresholds = {}
         for lbl, dists_list in cluster_dists.items():
             if self.pct < 100.0 and len(dists_list) > 0:
@@ -241,7 +289,7 @@ class TrueHodgeRankClustering:
                 thresh = thresholds.get(lbl, np.inf)
                 if dist <= thresh:
                     labels[i] = lbl
-        
+
         self.potential = p_raw
         self.core_nodes, self.edges, self.num_triangles = core_nodes, edges, t_idx
         return labels

@@ -1,155 +1,99 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hodge Evidence Atlas</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main class="app-shell">
-      <canvas id="mapCanvas" aria-label="Hodge atlas canvas"></canvas>
-
-      <section class="panel panel-left" aria-label="Dataset summary">
-        <div class="brand-row">
-          <div class="brand-mark" aria-hidden="true">H</div>
-          <div>
-            <h1>Hodge Evidence Atlas</h1>
-            <p id="datasetLabel">OpenFlights route topology</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare four clustering configurations on twenty synthetic datasets. Inspect the original points, predictions and adjusted Rand scores.">
+  <title>How stable are the clusters? · Hodge rank clustering</title>
+  <link rel="stylesheet" href="comparison.css">
+  <script defer src="comparison.js"></script>
+</head>
+<body>
+  <header>
+    <a class="identity" href="./">
+      <svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true">
+        <path d="M5 23 16 5l12 18z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <circle cx="5" cy="23" r="4.5"/><circle cx="16" cy="5" r="4.5"/><circle cx="28" cy="23" r="4.5" fill="#c24a2b"/>
+      </svg>
+      Hodge rank clustering
+    </a>
+    <nav aria-label="Project">
+      <a href="atlas.html">Graph atlas</a>
+      <a href="https://github.com/Bender1011001/hodge-rank-clustering">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <div class="kicker">20 datasets &nbsp; / &nbsp; Asymmetric distances</div>
+        <h1>How stable are the clusters?</h1>
+      </div>
+      <p>Hodge led on the dataset used to select its settings. On 20 new draws, rank-based linkage had the highest average score. Explore all four configurations below.</p>
+    </section>
+    <p id="message" role="status">Loading the saved assignments…</p>
+    <noscript>Enable JavaScript to compare plots or <a href="data/comparison.json">download the scores</a>.</noscript>
+    <section id="viewer" hidden aria-label="Clustering comparison">
+      <div class="controls">
+        <div class="control-title">
+          <h2>Choose a method</h2>
+          <span class="mono">Mean ARI</span>
+        </div>
+        <div id="methods" role="group" aria-label="Clustering method"></div>
+        <p class="note">Dots show scores from 0 to 1 across 20 datasets. Orange marks the selected seed.</p>
+        <div class="seed-row">
+          <label for="seed">Dataset</label>
+          <div class="picker">
+            <button type="button" id="prev" aria-label="Previous seed">←</button>
+            <select id="seed" aria-label="Dataset seed"></select>
+            <button type="button" id="next" aria-label="Next seed">→</button>
           </div>
         </div>
-
-        <!-- Plain English Interactive Guide -->
-        <button id="storyGuideToggle" class="story-guide-toggle" type="button">
-          💡 Layperson's Guide
-        </button>
-        <div id="storyGuideBox" class="story-guide-box" style="display: none;">
-          <h3 id="storyTitle">Interactive Tour</h3>
-          <p id="storyText">
-            Hodge theory translates vector calculus into simple natural flows. Select a step to explore:
-          </p>
-          <div class="story-steps">
-            <button class="story-step-btn" id="storyStep1" type="button" title="Find the gravity wells of the map">📍 Hubs (Sinks)</button>
-            <button class="story-step-btn" id="storyStep2" type="button" title="Find local rock-paper-scissors loops">🌀 Whirlpools (Curl)</button>
-            <button class="story-step-btn" id="storyStep3" type="button" title="Find global circular paths">🌍 Orbits (Harmonic)</button>
-            <button class="story-step-btn" id="storyStep4" type="button" title="Browse DOJ Epstein co-mentions">🔍 DOJ Topics</button>
-            <button class="story-step-btn" id="storyStep5" type="button" title="See noise filtering in action">🎮 Cities Game</button>
-          </div>
-          <div id="storyStepDetails" class="story-step-details">
-            Click one of the buttons above to start an interactive tour!
-          </div>
-        </div>
-
-        <div class="view-switch" role="tablist" aria-label="Atlas view">
-          <button id="flightViewButton" class="active" type="button">Flight map</button>
-          <button id="corpusViewButton" type="button">DOJ graph</button>
-          <button id="geneHumanViewButton" type="button">Human GRN</button>
-          <button id="geneMouseViewButton" type="button">Mouse GRN</button>
-          <button id="geneNet1ViewButton" type="button">Net 1 (In Silico)</button>
-          <button id="geneNet3ViewButton" type="button">Net 3 (E. coli)</button>
-          <button id="geneNet4ViewButton" type="button">Net 4 (Yeast)</button>
-          <button id="benchmarkViewButton" type="button">Cities & Tourists</button>
-          <button id="tradeViewButton" type="button">Global Trade</button>
-          <button id="migrationViewButton" type="button">Migration Flows</button>
-          <button id="fraudViewButton" type="button">🔴 Fraud Detection</button>
-        </div>
-
-        <div class="metric-grid">
-          <article>
-            <span id="metricOneLabel">Airports</span>
-            <strong id="metricOneValue">...</strong>
-          </article>
-          <article>
-            <span id="metricTwoLabel">Routes</span>
-            <strong id="metricTwoValue">...</strong>
-          </article>
-          <article>
-            <span id="metricThreeLabel">Clusters</span>
-            <strong id="metricThreeValue">...</strong>
-          </article>
-          <article>
-            <span id="metricFourLabel">Triangles</span>
-            <strong id="metricFourValue">...</strong>
-          </article>
-        </div>
-
-        <div class="controls" id="mainControls">
-          <label>
-            <span id="edgeLimitLabel">Route density</span>
-            <input id="edgeLimit" type="range" min="200" max="1600" step="50" value="1000" />
-          </label>
-          <label class="toggle-row" id="interClusterControl">
-            <input id="interClusterToggle" type="checkbox" checked />
-            <span>Inter-cluster routes</span>
-          </label>
-        </div>
-
-        <div class="controls" id="benchmarkControls" style="display: none;">
-          <div class="view-switch" role="tablist" aria-label="Label mode" style="margin-bottom: 12px; gap: 4px; padding: 3px; background: rgba(20, 23, 22, 0.4); display: flex;">
-            <button id="showTrueLabelsButton" class="active" type="button" style="font-size: 0.7rem; padding: 6px 4px; flex: 1;">True Labels</button>
-            <button id="showPredLabelsButton" type="button" style="font-size: 0.7rem; padding: 6px 4px; flex: 1;">Hodge (Pred)</button>
-            <button id="showRblLabelsButton" type="button" style="font-size: 0.7rem; padding: 6px 4px; flex: 1;">RBL (Pred)</button>
-          </div>
-          <p id="benchmarkDesc" style="font-size: 0.78rem; line-height: 1.4; color: rgba(243, 239, 226, 0.65); margin: 0; font-style: italic;">
-            True labels show 60 tourists (noise). Hodge clusters these into 4 clean cities (19 noise remaining). RBL partitions them into 7 components (13 noise remaining).
-          </p>
-        </div>
-
-        <div class="cluster-list" id="clusterList"></div>
-      </section>
-
-      <section class="panel panel-right" aria-label="Selected airport details">
-        <div class="detail-header">
-          <span id="detailCode">---</span>
+        <label class="toggle">
+          <input type="checkbox" id="signal"> Score only the 540 grouped points
+        </label>
+        <p class="note" id="scope">All 600 points are scored. The 60 added noise points share one reference label.</p>
+      </div>
+      <div class="results">
+        <div class="result-top" aria-live="polite" aria-atomic="true">
           <div>
-            <h2 id="detailName">Hover an airport</h2>
-            <p id="detailLocation">Route structure and Hodge potential appear here.</p>
+            <span id="sample" class="kicker"></span>
+            <h2 id="active"></h2>
           </div>
+          <div class="number"><span id="score"></span><span class="mono">ARI</span></div>
         </div>
-        <dl class="detail-stats">
-          <div>
-            <dt id="detailTotalLabel">Total routes</dt>
-            <dd id="detailTotal">--</dd>
-          </div>
-          <div>
-            <dt id="detailInboundLabel">Inbound</dt>
-            <dd id="detailInbound">--</dd>
-          </div>
-          <div>
-            <dt id="detailOutboundLabel">Outbound</dt>
-            <dd id="detailOutbound">--</dd>
-          </div>
-          <div>
-            <dt id="detailPotentialLabel">Potential</dt>
-            <dd id="detailPotential">--</dd>
-          </div>
-        </dl>
-        <div class="component-bars">
-          <div>
-            <span id="gradientLabel">Gradient</span>
-            <meter id="gradientMeter" min="0" max="1" value="0"></meter>
-          </div>
-          <div>
-            <span id="curlLabel">Curl</span>
-            <meter id="curlMeter" min="0" max="1" value="0"></meter>
-          </div>
-          <div>
-            <span id="harmonicLabel">Harmonic</span>
-            <meter id="harmonicMeter" min="0" max="1" value="0"></meter>
-          </div>
+        <div class="pair">
+          <figure>
+            <figcaption>Generated groups</figcaption>
+            <svg id="truth" viewBox="0 0 320 320" role="img" aria-label="Original four groups and noise points"></svg>
+            <p id="truthInfo"></p>
+          </figure>
+          <figure>
+            <figcaption>Predicted groups</figcaption>
+            <svg id="predicted" viewBox="0 0 320 320" role="img" aria-label="Selected method’s predicted groups"></svg>
+            <p id="predictedInfo"></p>
+          </figure>
         </div>
-        <!-- Plain English Legend -->
-        <div class="legend-for-humans" id="legendForHumans">
-          <h3>Legend for Humans</h3>
-          <ul id="legendList">
-            <li><strong>Gradient:</strong> <span class="analogy-label">"Hub Waterfall"</span> - one-way routes draining towards regional hub cities.</li>
-            <li><strong>Curl:</strong> <span class="analogy-label">"Local Whirlpools"</span> - circular 3-airport loops (e.g. feeders).</li>
-            <li><strong>Harmonic:</strong> <span class="analogy-label">"Global Orbits"</span> - large loops winding around the network boundaries.</li>
-          </ul>
-        </div>
-        <p class="source-line" id="sourceLine">Source attribution loads with the artifact.</p>
-      </section>
-    </main>
-    <script src="app.js"></script>
-  </body>
+        <p class="legend"><span aria-hidden="true">○</span> Rings mark noise. A split group gets extra colors. Both plots use the same coordinates.</p>
+      </div>
+    </section>
+    <section class="methodology" aria-label="Methods">
+      <div>
+        <h2>Reading the score</h2>
+        <p>The adjusted Rand index (ARI) compares which pairs of points land together. A score of 1 means perfect agreement. Zero is the expected score for random assignments with the same group sizes.</p>
+      </div>
+      <div>
+        <h2>What changes</h2>
+        <p>Each seed generates four groups of 135 points and 60 uniform noise points. Distances depend on direction. HDBSCAN receives the larger distance in each pair. The other methods use directed distances.</p>
+      </div>
+      <div>
+        <h2>What stays fixed</h2>
+        <p>The settings are the same across all seeds. The plots show saved predictions. Changing the scoring subset leaves those assignments in place. These results apply to this generator.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/Bender1011001/hodge-rank-clustering/blob/master/compare_seeds.py">Reproduce the experiment ↗</a>
+    <div><a href="data/comparison.json">Scores (JSON)</a> &nbsp; <a href="data/partitions.json">Points &amp; labels</a></div>
+  </footer>
+</body>
 </html>

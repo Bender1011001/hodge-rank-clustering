@@ -1,4 +1,6 @@
-# Hodge Rank Clustering Optimization Results Log
+# Historical Hodge clustering experiments
+
+These notes combine the original parameter search with exploratory applications. Use the [fixed-configuration comparison](README.md) for the repeated synthetic experiment. Each historical section describes its own inputs and limitations.
 
 | Iteration | Parameters/Logic Changed | Score | Outcome | Best Score |
 |---|---|---|---|---|
@@ -20,7 +22,7 @@
   - **Rank-Based Linkage (RBL)**: Best ARI = **0.8536** (Parameters: `k=50, max_cluster=150`)
   - **HDBSCAN**: ARI = **0.8457** (precomputed metric on symmetrized $D_{sym} = \max(D, D^T)$)
   - **TrueHodgeRankClustering (Default)**: ARI = **0.1268**
-- **Artifacts Saved**: [benchmark.json](file:///e:/code.projects/hodge-rank-clustering/site/data/benchmark.json), [rbl_vs_hodge_comparison.txt](file:///e:/code.projects/hodge-rank-clustering/rbl_vs_hodge_comparison.txt)
+- **Artifacts Saved**: [benchmark.json](site/data/benchmark.json), [rbl_vs_hodge_comparison.txt](rbl_vs_hodge_comparison.txt)
 
 ### 2. TRRUST Transcriptional Regulatory Networks
 - **Dataset**: Human and Mouse transcriptional regulatory networks downloaded from GRNPedia (containing directed regulatory interactions).
@@ -45,7 +47,7 @@
 - **Hodge Harmonic Flow Cycle Prediction Validation**:
   - **Human TRRUST** (1,296 cycle edges): Mean $|F_{harm}|$ = **0.3332** on cycle edges vs **0.0954** on non-cycle edges. **ROC AUC = 0.7274**, **Average Precision = 0.4605** (baseline: 0.1542).
   - **Mouse TRRUST** (1,475 cycle edges): Mean $|F_{harm}|$ = **0.4225** on cycle edges vs **0.1245** on non-cycle edges. **ROC AUC = 0.7792**, **Average Precision = 0.6038** (baseline: 0.2283).
-- **Artifacts Saved**: [summary.json](file:///e:/code.projects/hodge-rank-clustering/site/data/trrust/summary.json), [evaluate_loops_trrust.py](file:///e:/code.projects/hodge-rank-clustering/scratch/evaluate_loops_trrust.py), [evaluate_harmonic_cycles_trrust.py](file:///e:/code.projects/hodge-rank-clustering/scratch/evaluate_harmonic_cycles_trrust.py), [verify_trrust_tfs.py](file:///e:/code.projects/hodge-rank-clustering/scratch/verify_trrust_tfs.py)
+- **Artifacts Saved**: [summary.json](site/data/trrust/summary.json), [evaluate_loops_trrust.py](scratch/evaluate_loops_trrust.py), [evaluate_harmonic_cycles_trrust.py](scratch/evaluate_harmonic_cycles_trrust.py), [verify_trrust_tfs.py](scratch/verify_trrust_tfs.py)
 
 ### 3. OpenFlights Route Preference Network
 - **Dataset**: Asymmetric route-preference matrix constructed from 420 global airports and 2,200 flight routes.
@@ -53,7 +55,7 @@
   - Gradient Flow Norm: **53.0559**
   - Curl Flow Norm: **15.5356**
   - Harmonic Flow Norm: **17.2835**
-- **Artifacts Saved**: [summary.json](file:///e:/code.projects/hodge-rank-clustering/site/data/openflights/summary.json), [land.geojson](file:///e:/code.projects/hodge-rank-clustering/site/data/world/land.geojson)
+- **Artifacts Saved**: [summary.json](site/data/openflights/summary.json), [land.geojson](site/data/world/land.geojson)
 
 ### 4. DREAM5 Gene Regulatory Networks
 - **Dataset**: Biological networks (E. coli, Yeast) and synthetic In Silico benchmark network.
@@ -70,10 +72,10 @@
   - **Network 3**: 0 cyclic triangles, 628 transitive triangles. Transitive mean curl $|c|$ = 0.0714.
   - **Network 4**: 0 cyclic triangles, 737 transitive triangles. Transitive mean curl $|c|$ = 0.0842.
   - (Note: Ground-truth networks are constructed as bipartite TF-target pairings without TF-TF loops, resulting in 0 cyclic triangles.)
-- **Artifacts Saved**: [summary_net1.json](file:///e:/code.projects/hodge-rank-clustering/site/data/dream5/summary_net1.json), [summary_net3.json](file:///e:/code.projects/hodge-rank-clustering/site/data/dream5/summary_net3.json), [summary_net4.json](file:///e:/code.projects/hodge-rank-clustering/site/data/dream5/summary_net4.json), [evaluate_loops.py](file:///e:/code.projects/hodge-rank-clustering/scratch/evaluate_loops.py), [evaluate_harmonic_cycles.py](file:///e:/code.projects/hodge-rank-clustering/scratch/evaluate_harmonic_cycles.py), [verify_dream5_tfs_live.py](file:///e:/code.projects/hodge-rank-clustering/scratch/verify_dream5_tfs_live.py)
+- **Artifacts Saved**: [summary_net1.json](site/data/dream5/summary_net1.json), [summary_net3.json](site/data/dream5/summary_net3.json), [summary_net4.json](site/data/dream5/summary_net4.json), [evaluate_loops.py](scratch/evaluate_loops.py), [evaluate_harmonic_cycles.py](scratch/evaluate_harmonic_cycles.py), [verify_dream5_tfs_live.py](scratch/verify_dream5_tfs_live.py)
 
 ### 5. Leakage-Free DREAM5 Edge-Ranking Test
-- **Script**: [run_dream5_honest_benchmark.py](file:///e:/code.projects/hodge-rank-clustering/scripts/run_dream5_honest_benchmark.py)
+- **Script**: [run_dream5_honest_benchmark.py](scripts/run_dream5_honest_benchmark.py)
 - **Leakage control**: Inference uses only DREAM5 expression data plus the provided TF list. Gold-standard rows are loaded only after ranking to calculate AUPR, AUROC, and precision-at-K.
 - **Parameters**: `top_per_tf=200`, `max_hodge_edges=50000`.
 - **Net 1 (In Silico)**:
@@ -96,10 +98,10 @@
   - Diagnostics: Hodge candidate coverage is **4.87%** for positives vs **2.76%** for negatives. Mean Hodge delta is **0.5288** on positives vs **0.5223** on negatives, and the top-100 Hodge-delta pairs contain **0** true edges; top-100 Pearson absolute contains **7**.
 - **Math diagnosis**: The current Hodge DREAM5 score is not failing because of a sign flip. It solves a global least-squares hierarchy, `p[target] - p[tf] ~= abs(correlation)`, then uses the resulting node-potential gap as an edge confidence. That compresses local pair evidence into source/sink node effects. DREAM5 AUPR rewards sparse TF-target pair recovery, so a global hierarchy feature can improve broad AUROC while still ranking many high-potential nonedges above true direct edges. The normalized blend reduces the scale bug in the old raw blend but still does not beat Pearson on AUPR.
 - **Conclusion**: The honest edge-ranking test does **not** show Hodge beating a simple Pearson baseline on AUPR. The defensible claim is that Hodge is useful for post-hoc structure/decomposition tasks, regulator/source basin discovery, and cycle/harmonic analysis, but this current potential-delta score is not a standalone DREAM5 edge-inference winner.
-- **Artifacts Saved**: [honest_scores.json](file:///e:/code.projects/hodge-rank-clustering/site/data/dream5/honest_scores.json)
+- **Artifacts Saved**: [honest_scores.json](site/data/dream5/honest_scores.json)
 
-### 6. Postable Hodge Finding: Feedback-Control Edge Enrichment
-- **Script**: [find_postable_hodge_findings.py](file:///e:/code.projects/hodge-rank-clustering/scripts/find_postable_hodge_findings.py)
+### 6. Exploratory feedback-control edge enrichment
+- **Script**: [find_postable_hodge_findings.py](scripts/find_postable_hodge_findings.py)
 - **Primary result**: Hodge harmonic flow is useful as a topology layer for regulatory feedback, not as a DREAM5 direct-edge predictor.
 - **Human TRRUST**:
   - 8,403 directed regulatory edges; 1,296 feedback-cycle edges; base rate **15.4%**.
@@ -117,43 +119,43 @@
   - Human high-harmonic cycle edges include `ATF3 -> TP53`, `NFKBIA -> NFKB1`, `NFKBIA -> RELA`, `STAT1 -> STAT3`, and `E2F1 -> TP53`.
   - Mouse high-harmonic cycle edges include `Mdm2 -> Trp53`, `Nfkbia -> Nfkb1`, `Mmp9 -> Jun`, `Mmp9 -> Fos`, and `Nanog -> Tcf3`.
 - **Secondary result**: Existing five-season college-football backtest shows Hodge+curl accuracy **70.7%** vs Elo **66.0%** across 2020-2024, but that needs stronger baselines before being pitched as more than an interesting public demo.
-- **Artifacts Saved**: [hodge_findings.md](file:///e:/code.projects/hodge-rank-clustering/site/data/postable_findings/hodge_findings.md), [hodge_findings.json](file:///e:/code.projects/hodge-rank-clustering/site/data/postable_findings/hodge_findings.json)
+- **Artifacts Saved**: [hodge_findings.md](site/data/postable_findings/hodge_findings.md), [hodge_findings.json](site/data/postable_findings/hodge_findings.json)
 
 ### 7. Sports Prediction and Sportsbook Backtests
-- **Five-season prediction artifacts**: [hodge_5season_cfb.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_5season_cfb.json), [hodge_5season_epl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_5season_epl.json), [hodge_5season_mlb.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_5season_mlb.json), [hodge_5season_nba.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_5season_nba.json), [hodge_5season_nfl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_5season_nfl.json), [hodge_5season_nhl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_5season_nhl.json).
+- **Five-season prediction artifacts**: [hodge_5season_cfb.json](site/data/hodge_5season_cfb.json), [hodge_5season_epl.json](site/data/hodge_5season_epl.json), [hodge_5season_mlb.json](site/data/hodge_5season_mlb.json), [hodge_5season_nba.json](site/data/hodge_5season_nba.json), [hodge_5season_nfl.json](site/data/hodge_5season_nfl.json), [hodge_5season_nhl.json](site/data/hodge_5season_nhl.json).
 - **Prediction accuracy vs Elo**:
   - CFB: Hodge+curl **70.74%** vs Elo **65.97%** (**+4.69 pp**).
   - NHL: Hodge **62.80%** vs Elo **59.74%** (**+3.06 pp**).
   - EPL: Hodge **69.39%** vs Elo **68.32%** (**+1.07 pp**).
   - NFL: Hodge **66.07%** vs Elo **65.14%** (**+0.93 pp**).
   - NBA and MLB are essentially tied with Elo: NBA **64.63%** vs **64.51%**, MLB **57.06%** vs **57.01%**.
-- **Elo-proxy betting artifacts**: [hodge_betting_cfb.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_betting_cfb.json), [hodge_betting_epl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_betting_epl.json), [hodge_betting_mlb.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_betting_mlb.json), [hodge_betting_nba.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_betting_nba.json), [hodge_betting_nfl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_betting_nfl.json), [hodge_betting_nhl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_betting_nhl.json).
+- **Elo-proxy betting artifacts**: [hodge_betting_cfb.json](site/data/hodge_betting_cfb.json), [hodge_betting_epl.json](site/data/hodge_betting_epl.json), [hodge_betting_mlb.json](site/data/hodge_betting_mlb.json), [hodge_betting_nba.json](site/data/hodge_betting_nba.json), [hodge_betting_nfl.json](site/data/hodge_betting_nfl.json), [hodge_betting_nhl.json](site/data/hodge_betting_nhl.json).
 - **Elo-proxy betting result**: These files show large positive flat-betting ROIs for CFB, EPL, NFL, and NHL, and modest positives for NBA/MLB. Treat these as a model-vs-Elo stress test only; they are not proof of sportsbook profitability because the market model is synthetic and weaker than real closing lines.
-- **Superseded EPL real-odds artifact**: [hodge_real_odds_epl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_real_odds_epl.json) reports extreme positive ROI, but it came from `scripts/hodge_real_odds_epl.py`, which skipped drawn matches after seeing the final result. Since home/away 1X2 bets lose on draws, that artifact is invalid for profitability claims.
-- **Corrected 10-season sportsbook script**: [hodge_sportsbook_epl_backtest.py](file:///e:/code.projects/hodge-rank-clustering/scripts/hodge_sportsbook_epl_backtest.py) downloads football-data.co.uk EPL odds/results, uses only prior matches for rolling Hodge training, calibrates home/draw/away probabilities, and counts every non-winning selected outcome as a loss.
-- **Corrected default EPL result**: [hodge_sportsbook_epl_10yr.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_sportsbook_epl_10yr.json), edge threshold **0.03**, 3,800 matches downloaded, 3,024 evaluated after warmup. Flat ROI: Pinnacle **-68.60%**, Bet365 **-79.18%**, BestAvailable **-17.11%**, MarketAverage **-74.96%**. Capped Kelly was worse across all markets.
-- **Strict-threshold EPL result**: [hodge_sportsbook_epl_10yr_thr020.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_sportsbook_epl_10yr_thr020.json), edge threshold **0.20**, 131 events with any bet. Flat ROI: Pinnacle **+2.23%** on 107 bets, Bet365 **-12.18%**, BestAvailable **-4.36%**, MarketAverage **-12.25%**. Kelly was negative even for Pinnacle. This is an unstable filter result, not enough to claim exploitable sportsbook alpha.
+- **Superseded EPL real-odds artifact**: [hodge_real_odds_epl.json](site/data/hodge_real_odds_epl.json) reports extreme positive ROI, but it came from `scripts/hodge_real_odds_epl.py`, which skipped drawn matches after seeing the final result. Since home/away 1X2 bets lose on draws, that artifact is invalid for profitability claims.
+- **Corrected 10-season sportsbook script**: [hodge_sportsbook_epl_backtest.py](scripts/hodge_sportsbook_epl_backtest.py) downloads football-data.co.uk EPL odds/results, uses only prior matches for rolling Hodge training, calibrates home/draw/away probabilities, and counts every non-winning selected outcome as a loss.
+- **Corrected default EPL result**: [hodge_sportsbook_epl_10yr.json](site/data/hodge_sportsbook_epl_10yr.json), edge threshold **0.03**, 3,800 matches downloaded, 3,024 evaluated after warmup. Flat ROI: Pinnacle **-68.60%**, Bet365 **-79.18%**, BestAvailable **-17.11%**, MarketAverage **-74.96%**. Capped Kelly was worse across all markets.
+- **Strict-threshold EPL result**: [hodge_sportsbook_epl_10yr_thr020.json](site/data/hodge_sportsbook_epl_10yr_thr020.json), edge threshold **0.20**, 131 events with any bet. Flat ROI: Pinnacle **+2.23%** on 107 bets, Bet365 **-12.18%**, BestAvailable **-4.36%**, MarketAverage **-12.25%**. Kelly was negative even for Pinnacle. This is an unstable filter result, not enough to claim exploitable sportsbook alpha.
 - **Current conclusion**: The defensible sports claim is prediction signal, strongest in CFB and NHL. The current real-market profitability claim is negative/undetermined: corrected EPL sportsbook testing does not support the older optimistic profit numbers.
 
 ### 8. Unified Real-Odds Bankroll Agent
-- **Script**: [hodge_real_sportsbook_agent.py](file:///e:/code.projects/hodge-rank-clustering/scripts/hodge_real_sportsbook_agent.py).
+- **Script**: [hodge_real_sportsbook_agent.py](scripts/hodge_real_sportsbook_agent.py).
 - **Purpose**: A no-cheating bankroll replay agent starting from **$1,000** by default. It uses only games completed before each date to fit Hodge and calibrate probabilities, commits all same-day stakes before same-day results settle, reinvests bankroll after settlement, and stores bet-level evidence.
 - **Data sources**:
   - EPL: football-data.co.uk 1X2 closing odds, with home/draw/away modeled explicitly.
   - NFL/NBA/NHL/MLB/CFB: SportsbookReviewsOnline historical closing moneyline archives. These are real historical prices, but not guaranteed Pinnacle lines for US sports.
-- **Parser correction**: The first unified run exposed impossible two-positive moneyline pairs in the CFB archive where favorite minus signs appear absent. The parser now rejects those games instead of guessing signs. After this fix, CFB-only validation lost money: [hodge_real_sportsbook_agent_cfb_audit.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_real_sportsbook_agent_cfb_audit.json), **$1,000 -> $44.00**, 5,227 bets, **-12.50%** yield.
-- **Default all-sport agent**: [hodge_real_sportsbook_agent.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_real_sportsbook_agent.json), edge threshold **0.05**, min EV **0.02**, max bet **2%**, max same-day exposure **12%**. Loaded **61,898** games, placed **30,566** bets, and lost the bankroll: **$1,000 -> $0.01**, **-3.97%** yield, **100%** max drawdown.
-- **Strict all-sport agent**: [hodge_real_sportsbook_agent_strict.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_real_sportsbook_agent_strict.json), edge threshold **0.15**, min EV **0.05**, max bet **1%**, max same-day exposure **5%**. Result: **$1,000 -> $370.42**, 7,646 bets, **-2.43%** yield, **79.47%** max drawdown. NBA and NHL were the only positive pockets.
-- **Strict NBA+NHL subset**: [hodge_real_sportsbook_agent_nba_nhl_strict.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_real_sportsbook_agent_nba_nhl_strict.json), same strict staking rules. Result: **$1,000 -> $1,394.03**, 2,118 bets, **+1.68%** yield, **36.26%** max drawdown.
+- **Parser correction**: The first unified run exposed impossible two-positive moneyline pairs in the CFB archive where favorite minus signs appear absent. The parser now rejects those games instead of guessing signs. After this fix, CFB-only validation lost money: [hodge_real_sportsbook_agent_cfb_audit.json](site/data/hodge_real_sportsbook_agent_cfb_audit.json), **$1,000 -> $44.00**, 5,227 bets, **-12.50%** yield.
+- **Default all-sport agent**: [hodge_real_sportsbook_agent.json](site/data/hodge_real_sportsbook_agent.json), edge threshold **0.05**, min EV **0.02**, max bet **2%**, max same-day exposure **12%**. Loaded **61,898** games, placed **30,566** bets, and lost the bankroll: **$1,000 -> $0.01**, **-3.97%** yield, **100%** max drawdown.
+- **Strict all-sport agent**: [hodge_real_sportsbook_agent_strict.json](site/data/hodge_real_sportsbook_agent_strict.json), edge threshold **0.15**, min EV **0.05**, max bet **1%**, max same-day exposure **5%**. Result: **$1,000 -> $370.42**, 7,646 bets, **-2.43%** yield, **79.47%** max drawdown. NBA and NHL were the only positive pockets.
+- **Strict NBA+NHL subset**: [hodge_real_sportsbook_agent_nba_nhl_strict.json](site/data/hodge_real_sportsbook_agent_nba_nhl_strict.json), same strict staking rules. Result: **$1,000 -> $1,394.03**, 2,118 bets, **+1.68%** yield, **36.26%** max drawdown.
 - **Single-sport strict checks**:
-  - NHL: [hodge_real_sportsbook_agent_nhl_strict.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_real_sportsbook_agent_nhl_strict.json), **$1,000 -> $1,236.98**, 474 bets, **55.70%** wins, **+5.03%** yield, **20.52%** max drawdown.
-  - NBA: [hodge_real_sportsbook_agent_nba_strict.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_real_sportsbook_agent_nba_strict.json), **$1,000 -> $1,115.41**, 1,644 bets, **37.35%** wins, **+0.64%** yield, **42.31%** max drawdown.
+  - NHL: [hodge_real_sportsbook_agent_nhl_strict.json](site/data/hodge_real_sportsbook_agent_nhl_strict.json), **$1,000 -> $1,236.98**, 474 bets, **55.70%** wins, **+5.03%** yield, **20.52%** max drawdown.
+  - NBA: [hodge_real_sportsbook_agent_nba_strict.json](site/data/hodge_real_sportsbook_agent_nba_strict.json), **$1,000 -> $1,115.41**, 1,644 bets, **37.35%** wins, **+0.64%** yield, **42.31%** max drawdown.
 - **Current betting-agent conclusion**: Broad all-sport real-odds betting is not profitable. The only historically positive configuration found in this pass is a strict NBA/NHL subset, carried mainly by NHL. That should be treated as a candidate edge requiring out-of-time validation, not as a deployable live-betting guarantee.
 
 ### 9. Straight-Up Winner Accuracy Without Betting
-- **Script**: [hodge_winner_accuracy.py](file:///e:/code.projects/hodge-rank-clustering/scripts/hodge_winner_accuracy.py).
+- **Script**: [hodge_winner_accuracy.py](scripts/hodge_winner_accuracy.py).
 - **Purpose**: Remove betting, bankrolls, EV thresholds, and stake sizing. The script uses the same chronological real-odds/results replay and compares straight-up pick accuracy for Hodge raw margin sign, Hodge calibrated probability pick, market favorite from closing odds, incremental Elo, and home/listed-home baseline.
-- **Artifact**: [hodge_winner_accuracy.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_winner_accuracy.json).
+- **Artifact**: [hodge_winner_accuracy.json](site/data/hodge_winner_accuracy.json).
 - **Aggregate result** over **59,584** evaluated games:
   - Market favorite: **62.54%** (37,263 / 59,584).
   - Hodge raw signal: **59.80%** (35,633 / 59,584).
@@ -170,28 +172,28 @@
 - **Conclusion**: The current Hodge sports system has real signal and roughly matches or slightly beats the simple Elo baseline in some sports, but it does **not** beat the closing market as a standalone straight-up winner picker. The next technical direction is to use Hodge as a feature for market-residual prediction rather than using it as the final probability or final pick.
 
 ### 10. Market-Residual R&D and Money Paths
-- **Residual script**: [hodge_market_residual_strategy.py](file:///e:/code.projects/hodge-rank-clustering/scripts/hodge_market_residual_strategy.py).
+- **Residual script**: [hodge_market_residual_strategy.py](scripts/hodge_market_residual_strategy.py).
 - **Method**: Build no-future side-level features from closing market probability, Hodge probability, Hodge-market disagreement, and Elo; split chronologically into train/tune/test; fit a logistic side-win model on train; select EV/edge thresholds on tune only; report bankroll on untouched test.
-- **All-sport residual test**: [hodge_market_residual_strategy.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_market_residual_strategy.json). Tune selected edge **0.02**, min EV **0.00** from 164 tune bets with **-3.36%** yield. Untouched test: **$1,000 -> $848.87**, 158 bets, **-14.22%** yield.
-- **NBA+NHL residual test**: [hodge_market_residual_strategy_nba_nhl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_market_residual_strategy_nba_nhl.json). Tune selected edge **0.00**, min EV **0.00** from 791 tune bets with **-8.34%** yield. Untouched test: **$1,000 -> $860.24**, 870 bets, **-1.80%** yield.
-- **NHL residual test**: [hodge_market_residual_strategy_nhl.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_market_residual_strategy_nhl.json). Tune selected edge **0.00**, min EV **0.00** from 582 tune bets with **-3.56%** yield. Untouched test: **$1,000 -> $857.23**, 940 bets, **-1.77%** yield.
-- **NBA residual test**: [hodge_market_residual_strategy_nba.json](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_market_residual_strategy_nba.json). Tune selected edge **0.00**, min EV **0.025** from 119 tune bets with **+15.96%** yield, but untouched test failed: **$1,000 -> $813.61**, 134 bets, **-15.12%** yield.
-- **Money-path report**: [hodge_money_paths.md](file:///e:/code.projects/hodge-rank-clustering/site/data/hodge_money_paths.md).
+- **All-sport residual test**: [hodge_market_residual_strategy.json](site/data/hodge_market_residual_strategy.json). Tune selected edge **0.02**, min EV **0.00** from 164 tune bets with **-3.36%** yield. Untouched test: **$1,000 -> $848.87**, 158 bets, **-14.22%** yield.
+- **NBA+NHL residual test**: [hodge_market_residual_strategy_nba_nhl.json](site/data/hodge_market_residual_strategy_nba_nhl.json). Tune selected edge **0.00**, min EV **0.00** from 791 tune bets with **-8.34%** yield. Untouched test: **$1,000 -> $860.24**, 870 bets, **-1.80%** yield.
+- **NHL residual test**: [hodge_market_residual_strategy_nhl.json](site/data/hodge_market_residual_strategy_nhl.json). Tune selected edge **0.00**, min EV **0.00** from 582 tune bets with **-3.56%** yield. Untouched test: **$1,000 -> $857.23**, 940 bets, **-1.77%** yield.
+- **NBA residual test**: [hodge_market_residual_strategy_nba.json](site/data/hodge_market_residual_strategy_nba.json). Tune selected edge **0.00**, min EV **0.025** from 119 tune bets with **+15.96%** yield, but untouched test failed: **$1,000 -> $813.61**, 134 bets, **-15.12%** yield.
+- **Money-path report**: [hodge_money_paths.md](site/data/hodge_money_paths.md).
 - **Conclusion**: The current residual betting model does not validate out of time. The practical monetization path is to sell Hodge as a differentiated analytics/ranking/disagreement feature or paid validation report, while adding richer sportsbook features such as line movement, rest/travel, injuries, starting pitchers, goalies, and sport-specific calibration before any live betting claim.
 
 ### 11. WITS Global Trade Map
-- **Script**: [build_global_trade_data.py](file:///e:/code.projects/hodge-rank-clustering/scripts/build_global_trade_data.py).
+- **Script**: [build_global_trade_data.py](scripts/build_global_trade_data.py).
 - **Dataset**: WITS 2017 global supply-chain network with country coordinates merged from public ISO country-code data.
-- **Generated artifacts**: [nodes.json](file:///e:/code.projects/hodge-rank-clustering/site/data/trade/nodes.json), [edges.json](file:///e:/code.projects/hodge-rank-clustering/site/data/trade/edges.json), [summary.json](file:///e:/code.projects/hodge-rank-clustering/site/data/trade/summary.json).
+- **Generated artifacts**: [nodes.json](site/data/trade/nodes.json), [edges.json](site/data/trade/edges.json), [summary.json](site/data/trade/summary.json).
 - **Graph size**: 166 countries, 2,200 net trade-flow edges, and 21,627 triangles.
 - **Hodge decomposition**: Gradient norm **113,662,278.45**, curl norm **386,669,764.17**, harmonic norm **3,582.12**. The large curl component is the interesting result: the trade graph is not just a clean exporter-to-importer hierarchy; much of the net flow lives in regional/circular triangle structure.
 - **Potential extremes**: Low-potential upstream sources include `CHN`, `DEU`, `IRL`, and `KOR`; high-potential downstream sinks include `USA`, `GBR`, `BGD`, and `SAU`. Small countries such as `SLE`, `GMB`, `ATG`, `LSO`, and `SUR` can appear at potential extremes because Hodge potential is structural and pairwise-flow based, not simply GDP or raw net balance.
 - **Public-site status**: Added the `Global Trade` tab to the GitHub Pages app. The unfinished fraud prototype was not published because it still contains simulated flows.
 
 ### 12. Global Migration Flow Map
-- **Script**: [build_global_migration_data.py](file:///e:/code.projects/hodge-rank-clustering/scripts/build_global_migration_data.py).
+- **Script**: [build_global_migration_data.py](scripts/build_global_migration_data.py).
 - **Downloaded sources**: The builder downloads `migrantFlows2010-15-200countries-originfirst.csv` from the upstream `NationalSecurityAgency/rank-based-linkage` repository and downloads public ISO country coordinates at runtime.
-- **Generated artifacts**: [nodes.json](file:///e:/code.projects/hodge-rank-clustering/site/data/migration/nodes.json), [edges.json](file:///e:/code.projects/hodge-rank-clustering/site/data/migration/edges.json), [summary.json](file:///e:/code.projects/hodge-rank-clustering/site/data/migration/summary.json).
+- **Generated artifacts**: [nodes.json](site/data/migration/nodes.json), [edges.json](site/data/migration/edges.json), [summary.json](site/data/migration/summary.json).
 - **Graph size**: 198 countries, 3,866 directed flow rows, 2,318 net bilateral flow edges, and 15,223 triangles. `Ch. Isl.` is omitted because the coordinate source has no matching coordinate row.
 - **Hodge decomposition**: Gradient norm **1,199,958.67**, curl norm **2,666,868.79**, harmonic norm **13,489.77**. The large curl component suggests migration structure contains substantial regional circulation rather than only a one-way origin-to-destination hierarchy.
 - **Potential extremes**: Low-potential origin basins include `SY`, `BD`, `IN`, `CN`, `MM`, `SV`, `GT`, and `NI`; high-potential destination basins include `OM`, `LB`, `SS`, `TR`, `US`, `AF`, `IQ`, and `SA`.

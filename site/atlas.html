@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Graph atlas · Hodge rank clustering</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <canvas id="mapCanvas" aria-label="Hodge atlas canvas"></canvas>
+
+      <section class="panel panel-left" aria-label="Dataset summary">
+        <div class="brand-row">
+          <a class="brand-mark" href="./" title="Back to the clustering study" aria-label="Back to the clustering study" style="color:inherit;text-decoration:none">←</a>
+          <div>
+            <h1>Graph atlas</h1>
+            <p id="datasetLabel">OpenFlights route topology</p>
+          </div>
+        </div>
+
+        <!-- Plain English Interactive Guide -->
+        <button aria-expanded="false" aria-controls="storyGuideBox" id="storyGuideToggle" class="story-guide-toggle" type="button">
+          How to read the graphs
+        </button>
+        <div id="storyGuideBox" class="story-guide-box" style="display: none;">
+          <h3 id="storyTitle">Interactive Tour</h3>
+          <p id="storyText">
+            Explore rankings, local cycles and longer loops in these examples.
+          </p>
+          <div class="story-steps">
+            <button class="story-step-btn" id="storyStep1" type="button" title="Find the gravity wells of the map">Hubs</button>
+            <button class="story-step-btn" id="storyStep2" type="button" title="Find local rock-paper-scissors loops">Local cycles</button>
+            <button class="story-step-btn" id="storyStep3" type="button" title="Find global circular paths">Longer loops</button>
+            <button class="story-step-btn" id="storyStep4" type="button" title="Browse document co-mentions">Document topics</button>
+            <button class="story-step-btn" id="storyStep5" type="button" title="See noise filtering in action">Synthetic points</button>
+          </div>
+          <div id="storyStepDetails" class="story-step-details">
+            Choose a topic to see an example.
+          </div>
+        </div>
+
+        <div class="view-switch" role="group" aria-label="Atlas view">
+          <button id="flightViewButton" class="active" type="button">Flight map</button>
+          <button id="corpusViewButton" type="button">Co-mentions</button>
+          <button id="geneHumanViewButton" type="button">Human GRN</button>
+          <button id="geneMouseViewButton" type="button">Mouse GRN</button>
+          <button id="geneNet1ViewButton" type="button">Net 1 (In Silico)</button>
+          <button id="geneNet3ViewButton" type="button">Net 3 (E. coli)</button>
+          <button id="geneNet4ViewButton" type="button">Net 4 (Yeast)</button>
+          <button id="benchmarkViewButton" type="button">Cities & Tourists</button>
+          <button id="tradeViewButton" type="button">Global Trade</button>
+          <button id="migrationViewButton" type="button">Migration Flows</button>
+          <button id="fraudViewButton" hidden type="button">🔴 Fraud Detection</button>
+        </div>
+
+        <div class="metric-grid">
+          <article>
+            <span id="metricOneLabel">Airports</span>
+            <strong id="metricOneValue">...</strong>
+          </article>
+          <article>
+            <span id="metricTwoLabel">Routes</span>
+            <strong id="metricTwoValue">...</strong>
+          </article>
+          <article>
+            <span id="metricThreeLabel">Clusters</span>
+            <strong id="metricThreeValue">...</strong>
+          </article>
+          <article>
+            <span id="metricFourLabel">Triangles</span>
+            <strong id="metricFourValue">...</strong>
+          </article>
+        </div>
+
+        <div class="controls" id="mainControls">
+          <label>
+            <span id="edgeLimitLabel">Route density</span>
+            <input id="edgeLimit" type="range" min="200" max="1600" step="50" value="1000" />
+          </label>
+          <label class="toggle-row" id="interClusterControl">
+            <input id="interClusterToggle" type="checkbox" checked />
+            <span>Inter-cluster routes</span>
+          </label>
+        </div>
+
+        <div class="controls" id="benchmarkControls" style="display: none;">
+          <div class="view-switch" role="group" aria-label="Label mode" style="margin-bottom: 12px; gap: 4px; padding: 3px; background: rgba(20, 23, 22, 0.4); display: flex;">
+            <button id="showTrueLabelsButton" class="active" type="button" style="font-size: 0.7rem; padding: 6px 4px; flex: 1;">True Labels</button>
+            <button id="showPredLabelsButton" type="button" style="font-size: 0.7rem; padding: 6px 4px; flex: 1;">Hodge (Pred)</button>
+            <button id="showRblLabelsButton" type="button" style="font-size: 0.7rem; padding: 6px 4px; flex: 1;">RBL (Pred)</button>
+          </div>
+          <p id="benchmarkDesc" style="font-size: 0.78rem; line-height: 1.4; color: rgba(243, 239, 226, 0.65); margin: 0; font-style: italic;">
+            True labels show 60 tourists (noise). Hodge clusters these into 4 clean cities (19 noise remaining). RBL partitions them into 7 components (13 noise remaining).
+          </p>
+        </div>
+
+        <div class="cluster-list" id="clusterList"></div>
+      </section>
+
+      <section class="panel panel-right" aria-label="Selected airport details">
+        <div class="detail-header">
+          <span id="detailCode">---</span>
+          <div>
+            <h2 id="detailName">Hover an airport</h2>
+            <p id="detailLocation">Route structure and Hodge potential appear here.</p>
+          </div>
+        </div>
+        <dl class="detail-stats">
+          <div>
+            <dt id="detailTotalLabel">Total routes</dt>
+            <dd id="detailTotal">--</dd>
+          </div>
+          <div>
+            <dt id="detailInboundLabel">Inbound</dt>
+            <dd id="detailInbound">--</dd>
+          </div>
+          <div>
+            <dt id="detailOutboundLabel">Outbound</dt>
+            <dd id="detailOutbound">--</dd>
+          </div>
+          <div>
+            <dt id="detailPotentialLabel">Potential</dt>
+            <dd id="detailPotential">--</dd>
+          </div>
+        </dl>
+        <div class="component-bars">
+          <div>
+            <span id="gradientLabel">Gradient</span>
+            <meter id="gradientMeter" min="0" max="1" value="0"></meter>
+          </div>
+          <div>
+            <span id="curlLabel">Curl</span>
+            <meter id="curlMeter" min="0" max="1" value="0"></meter>
+          </div>
+          <div>
+            <span id="harmonicLabel">Harmonic</span>
+            <meter id="harmonicMeter" min="0" max="1" value="0"></meter>
+          </div>
+        </div>
+        <!-- Plain English Legend -->
+        <div class="legend-for-humans" id="legendForHumans">
+          <h3>Flow components</h3>
+          <ul id="legendList">
+            <li><strong>Gradient:</strong> <span class="analogy-label">"Hub Waterfall"</span> - one-way routes draining towards regional hub cities.</li>
+            <li><strong>Curl:</strong> <span class="analogy-label">"Local Whirlpools"</span> - circular 3-airport loops (e.g. feeders).</li>
+            <li><strong>Harmonic:</strong> <span class="analogy-label">"Global Orbits"</span> - large loops winding around the network boundaries.</li>
+          </ul>
+        </div>
+        <p class="source-line" id="sourceLine">Source attribution loads with the artifact.</p>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

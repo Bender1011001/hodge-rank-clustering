@@ -1,120 +1,55 @@
-# Discrete Hodge Rank Clustering & Rank-Based Linkage
+# Hodge rank clustering
 
-Topological clustering of directed graphs and asymmetric pairwise distance matrices via:
-1. **Discrete Hodge Decomposition** on asymmetric flows (hierarchy/potential fields).
-2. **Rank-Based Linkage (RBL)** via comparator-based *in-sway* simplicial complexes.
+How well can a clustering algorithm recover four groups when the distance from A to B differs from the distance back? This project compares Hodge rank clustering, rank-based linkage and HDBSCAN on synthetic data with known labels.
 
-Many clustering workflows assume symmetric similarities or distances. Symmetrizing directed data can discard directional information, although methods designed for directed graphs also exist. This codebase explores topological tools for asymmetric, non-metric pairwise data.
+**The ranking changed on fresh samples.** The selected Hodge configuration won on the original example. With settings held fixed, it led on one of 20 new datasets. Rank-based linkage had the highest average adjusted Rand index (ARI).
 
-## How Hodge Rank Clustering Works
+[Explore the 20 datasets](https://bender1011001.github.io/hodge-rank-clustering/) · [Inspect the lowest Hodge score](https://bender1011001.github.io/hodge-rank-clustering/?seed=1014&method=hodge_44) · [Browse the historical graph atlas](https://bender1011001.github.io/hodge-rank-clustering/atlas.html)
 
-Given a directed graph (or an asymmetric distance/preference matrix), the algorithm:
+[![Seed 1000 compared with the generated groups. Hodge with 44 neighbors splits two of the four groups into smaller clusters.](docs/comparison.png)](https://bender1011001.github.io/hodge-rank-clustering/?seed=1000&method=hodge_44)
 
-1. **Prunes noise via local density estimation**: Prunes the sparsest $100 - \text{pct\_density}$% of nodes.
-2. **Builds a mutual K-NN graph** and applies k-core pruning (filtering periphery).
-3. **Constructs boundary matrices** B_1 (vertex-edge incidence) and B_2 (edge-triangle incidence mapping edges to 2-simplices).
-4. **Solves the Hodge decomposition** via LSQR:
-   - **Gradient flow** ($F_{\text{grad}}$): hierarchical structure explainable by a global potential $\Phi$.
-   - **Curl flow** ($F_{\text{curl}}$): local cyclic flow around triangles (rock-paper-scissors).
-   - **Harmonic flow** ($F_{\text{harm}}$): global topological circulations.
-5. **Clusters via persistence-based topological simplification** on potential $\Phi$ (watershed Union-Find).
-6. **Reintegrates noise nodes** using local cluster percentile distance thresholds (`pct`).
+## Results
 
-In the mathematical Hodge decomposition, $F = F_{\text{grad}} + F_{\text{curl}} + F_{\text{harm}}$ and the components are mutually orthogonal. Numerical results depend on solver tolerances.
+Each dataset has four groups of 135 points plus 60 uniformly placed noise points. A score of 1 means the predicted and reference partitions agree. The full score treats all noise points as one label. The last column excludes the 60 added points at scoring time, leaving the fit unchanged.
 
-## How Rank-Based Linkage (RBL) Works
+| Configuration | Original seed 42 | New mean | New range | Mean without added noise |
+|---|---:|---:|---:|---:|
+| Rank-based linkage, k = 50 | 0.8536 | 0.8510 | 0.8117–0.8711 | 0.9694 |
+| HDBSCAN, minimum size 15 | 0.8457 | 0.8401 | 0.8182–0.8804 | 0.9507 |
+| Hodge, k = 44 | 0.8750 | 0.7760 | 0.5134–0.8773 | 0.8806 |
+| Hodge, k = 15 | 0.1268 | 0.1388 | 0.1159–0.1753 | 0.1466 |
 
-Rank-Based Linkage is a comparison-based clustering algorithm introduced by Darling, Grilliette, and Logan (2025) — see references below. RBL constructs a $K$-nearest neighbor digraph from ordinal Comparators (triplet comparisons), builds a 2D abstract oriented simplicial complex on the line graph of mutual neighbors, and calculates **in-sway** ($\sigma(\{x, y\})$) for "mutual friends" to form a linkage graph. It clusters by thresholding in-sway. It is a stable functor, unlike optimization-based clustering.
+The original example guided Hodge parameter selection and a 60-configuration linkage search. The new comparison uses seeds 1000–1019 with fixed parameters. HDBSCAN receives the larger distance of each directional pair. The other methods receive the directed distances. This comparison measures sensitivity to new draws from one generator. It does not establish a general advantage across real networks.
 
-We provide a Python implementation in `rbl_clustering.py`.
+[Per-seed scores](site/data/comparison.json) · [Coordinates and assignments](site/data/partitions.json) · [Methods and limitations](docs/method.md)
 
-## Installation
+## Reproduce
 
-```bash
-pip install numpy scipy scikit-learn
+From the repository root using Python 3.11, run the tests, repeat the original example with fixed settings, then evaluate the 20 datasets. No network access is required after installation.
+
+```sh
+python -m pip install -r requirements-benchmark.txt
+python -m unittest discover -s tests -v
+python compare_seeds.py --seed 42
+python compare_seeds.py
 ```
 
-Then install the requirements:
+Add `--json` for every score and the exact settings. The [tests](tests) check the saved assignments, replay individual seeds, and verify that a three-node cycle and a four-node cycle have different flow decompositions.
 
-```bash
-pip install -r requirements.txt
-```
+## Use the estimator
 
-## Quick Start
-
-### 1. Hodge Rank Clustering
+Pass a square distance matrix as `D` or a feature matrix as `X`. Smaller distances mean closer neighbors. A positive infinity marks a missing connection. The output has one label per point, with `-1` for unassigned points.
 
 ```python
-import numpy as np
+from compare_seeds import make_problem
 from hodge_rank import TrueHodgeRankClustering
 
-# Generate asymmetric distance matrix
-n = 200
-X = np.random.randn(n, 2)
-D = np.zeros((n, n))
-for i in range(n):
-    diff = X - X[i]
-    dist = np.linalg.norm(diff, axis=1)
-    asym = 1.0 + 0.5 * np.sin(X[i, 0] * X[:, 1] - X[i, 1] * X[:, 0])
-    D[i, :] = dist * asym
-    D[i, i] = np.inf
-
-# Cluster with optimized defaults
+distances, truth = make_problem(1000)
 model = TrueHodgeRankClustering()
-labels = model.fit_predict(D=D)
+labels = model.fit_predict(D=distances)
+print(len(set(labels) - {-1}), (labels == -1).sum())  # 7 groups, 21 noise
 ```
 
-### 2. Rank-Based Linkage (RBL)
+The [estimator](hodge_rank.py) forms a graph of mutual neighbors and splits rank differences into a potential gradient, local circulation around triangles and a remaining harmonic flow. It clusters using the potential. The [linkage implementation](rbl_clustering.py) uses neighbor comparisons instead.
 
-```python
-from rbl_clustering import RankBasedLinkageClustering
-
-# Cluster with sub-critical threshold selection
-rbl = RankBasedLinkageClustering(k=15)
-rbl_labels = rbl.fit_predict(D=D)
-```
-
-## Parameters (Hodge Clustering)
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `k` | 44 | Number of nearest neighbors for mutual K-NN graph construction |
-| `min_core` | 5 | Minimum degree for k-core pruning |
-| `tau` | 0.22 | Topological simplification (persistence) threshold relative to potential range |
-| `pct` | 93.2 | Percentile threshold of distances for noise reintegration |
-| `k_d` | 5 | Neighborhood size to estimate density for density-based pruning |
-| `pct_density` | 80.0 | Percentile density threshold below which nodes are pruned as noise |
-| `flow_type` | 0 | Flow type: `0` (rank diff), `1` (log-rank diff), `2` (normalized diff), `3` (power-scaled diff) |
-| `beta` | 1.0 | Power scale parameter for flow type 3 |
-| `saddle_type` | 0 | Saddle merge style: `0` (absolute threshold), `1` (relative threshold) |
-
-## Benchmark & Comparison
-
-Run the comparison script to evaluate HDBSCAN, the default Hodge Clustering configuration, our optimized Hodge configuration, and RBL on the asymmetric benchmark:
-
-```bash
-python scripts/compare_rbl_hodge.py
-```
-
-The table below is the script's own output — running it reproduces these
-four ARI values exactly (fixed seed, no GPU, ~1 min on CPU).
-
-These results describe one synthetic dataset with selected parameters. They do not establish general superiority across directed datasets.
-
-### Asymmetric Benchmark Results (600 samples)
-
-| Algorithm | Parameters | Adjusted Rand Index (ARI) | Cluster Count | Noise Count |
-| :--- | :--- | :--- | :--- | :--- |
-| **Hodge Optimized** | $k=44$, $\tau=0.22$, $\text{pct}=93.2\%$, $\text{pct\_density}=80\%$ | **0.8750** | 4 | 19 |
-| **Rank-Based Linkage** | $K=50$, $m=150$ | **0.8536** | 7 | 13 |
-| **HDBSCAN** | $\text{min\_size}=15$, precomputed symmetric | **0.8457** | 4 | 31 |
-| **Hodge Default** | $k=15$, $\tau=0.1$ | **0.1268** | 52 (over-segmented) | 0 |
-
-## References
-
-1. Jiang, Lim, Yao & Ye (2011). "Statistical Ranking and Combinatorial Hodge Theory." *Mathematical Programming*, 127(1), 203–244.
-2. Darling, Grilliette, and Logan (2025). "Rank-based linkage I: triplet comparisons and oriented simplicial complexes." *Compositionality*, Volume 8, Issue 2. https://arxiv.org/abs/2302.02200
-
-## License
-
-MIT
+[Historical experiments](results_log.md) · [Rebuild and inspect the site](docs/method.md#website) · [MIT license](LICENSE)

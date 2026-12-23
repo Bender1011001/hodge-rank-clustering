@@ -1819,7 +1819,7 @@ function renderCorpusSummary() {
   els.edgeLimit.value = String(Math.min(Math.max(state.edgeLimit, 25), state.corpus.edges.length));
   state.edgeLimit = Number(els.edgeLimit.value);
   els.interClusterControl.hidden = true;
-  els.sourceLine.textContent = "Source: DOJ Epstein Library. Graph edges are same-file co-mentions only.";
+  els.sourceLine.textContent = "Source: DOJ Epstein Library. Edges mean two terms appear in the same file. They imply no relationship or wrongdoing.";
 }
 
 function renderBenchmarkSummary() {
@@ -2025,9 +2025,8 @@ async function loadData() {
     fetch("data/migration/nodes.json").then((response) => response.json()),
     fetch("data/migration/edges.json").then((response) => response.json()),
     fetch("data/migration/summary.json").then((response) => response.json()),
-    fetch("data/fraud/fraud_hodge.json")
-      .then((response) => response.ok ? response.json() : null)
-      .catch(() => null),
+    // This prototype has no published dataset. Do not request a missing file.
+    null,
   ]);
 
   state.nodes = nodes;
@@ -2257,6 +2256,7 @@ if (els.storyGuideToggle) {
     const visible = els.storyGuideBox.style.display === "flex";
     els.storyGuideBox.style.display = visible ? "none" : "flex";
     els.storyGuideToggle.classList.toggle("active", !visible);
+    els.storyGuideToggle.setAttribute("aria-expanded", String(!visible));
   });
 }
 

@@ -1,0 +1,654 @@
+{
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "settings": {
+    "hodge_44": {
+      "k": 44,
+      "min_core": 5,
+      "tau": 0.22,
+      "pct": 93.2,
+      "k_d": 5,
+      "pct_density": 80.0
+    },
+    "hodge_15": {
+      "k": 15,
+      "min_core": 2,
+      "tau": 0.1,
+      "pct": 100.0,
+      "k_d": 5,
+      "pct_density": 100.0
+    },
+    "rbl": {
+      "k": 50,
+      "max_cluster": 150
+    },
+    "hdbscan": {
+      "min_cluster_size": 15,
+      "metric": "precomputed",
+      "copy": true
+    }
+  },
+  "rows": [
+    {
+      "seed": 1000,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.7012697784493398,
+          "ari_signal_only": 0.7815706335842703,
+          "clusters": 7,
+          "noise": 21
+        },
+        "hodge_15": {
+          "ari": 0.14403791820418532,
+          "ari_signal_only": 0.15121355306192072,
+          "clusters": 47,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8484423324131155,
+          "ari_signal_only": 0.9753881907609849,
+          "clusters": 6,
+          "noise": 12
+        },
+        "hdbscan": {
+          "ari": 0.8444184077653923,
+          "ari_signal_only": 0.9433380078950615,
+          "clusters": 4,
+          "noise": 47
+        }
+      }
+    },
+    {
+      "seed": 1001,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.856005681535118,
+          "ari_signal_only": 0.9824900318831076,
+          "clusters": 4,
+          "noise": 18
+        },
+        "hodge_15": {
+          "ari": 0.14991052855403966,
+          "ari_signal_only": 0.15941019179151064,
+          "clusters": 43,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8669213184978389,
+          "ari_signal_only": 0.982617116840993,
+          "clusters": 11,
+          "noise": 8
+        },
+        "hdbscan": {
+          "ari": 0.849414286055689,
+          "ari_signal_only": 0.9598865866990828,
+          "clusters": 4,
+          "noise": 35
+        }
+      }
+    },
+    {
+      "seed": 1002,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.6815842979951648,
+          "ari_signal_only": 0.7527310001037606,
+          "clusters": 7,
+          "noise": 21
+        },
+        "hodge_15": {
+          "ari": 0.1343260693975245,
+          "ari_signal_only": 0.14215486178455852,
+          "clusters": 48,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8116527766810039,
+          "ari_signal_only": 0.925855102978808,
+          "clusters": 8,
+          "noise": 29
+        },
+        "hdbscan": {
+          "ari": 0.8480056279198953,
+          "ari_signal_only": 0.9539752930515492,
+          "clusters": 4,
+          "noise": 39
+        }
+      }
+    },
+    {
+      "seed": 1003,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8267088133358874,
+          "ari_signal_only": 0.9360144954781898,
+          "clusters": 5,
+          "noise": 21
+        },
+        "hodge_15": {
+          "ari": 0.15759352558115294,
+          "ari_signal_only": 0.1677952073723797,
+          "clusters": 42,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8634375436066479,
+          "ari_signal_only": 0.9802747961172756,
+          "clusters": 9,
+          "noise": 10
+        },
+        "hdbscan": {
+          "ari": 0.8444970018645354,
+          "ari_signal_only": 0.9543190327919515,
+          "clusters": 4,
+          "noise": 35
+        }
+      }
+    },
+    {
+      "seed": 1004,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8085483340647409,
+          "ari_signal_only": 0.9132101096565687,
+          "clusters": 5,
+          "noise": 20
+        },
+        "hodge_15": {
+          "ari": 0.13705386937710295,
+          "ari_signal_only": 0.14408688941435083,
+          "clusters": 49,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8608728934306354,
+          "ari_signal_only": 0.9776473505017907,
+          "clusters": 10,
+          "noise": 9
+        },
+        "hdbscan": {
+          "ari": 0.8355971316215183,
+          "ari_signal_only": 0.9381626867938528,
+          "clusters": 4,
+          "noise": 47
+        }
+      }
+    },
+    {
+      "seed": 1005,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.7263829663189149,
+          "ari_signal_only": 0.8215651924464304,
+          "clusters": 6,
+          "noise": 21
+        },
+        "hodge_15": {
+          "ari": 0.1346099478479391,
+          "ari_signal_only": 0.14283695388938092,
+          "clusters": 47,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8622486832321858,
+          "ari_signal_only": 0.9775178076182102,
+          "clusters": 9,
+          "noise": 12
+        },
+        "hdbscan": {
+          "ari": 0.8439615881600242,
+          "ari_signal_only": 0.9515295394405588,
+          "clusters": 4,
+          "noise": 37
+        }
+      }
+    },
+    {
+      "seed": 1006,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.7251595153312664,
+          "ari_signal_only": 0.8228009957644326,
+          "clusters": 6,
+          "noise": 20
+        },
+        "hodge_15": {
+          "ari": 0.13536143996209898,
+          "ari_signal_only": 0.14410887552113064,
+          "clusters": 45,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8408655206326355,
+          "ari_signal_only": 0.9572882737872418,
+          "clusters": 10,
+          "noise": 16
+        },
+        "hdbscan": {
+          "ari": 0.8292525194054786,
+          "ari_signal_only": 0.9514085865435563,
+          "clusters": 4,
+          "noise": 31
+        }
+      }
+    },
+    {
+      "seed": 1007,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8773348086821029,
+          "ari_signal_only": 0.9925235475117177,
+          "clusters": 4,
+          "noise": 20
+        },
+        "hodge_15": {
+          "ari": 0.14456185143116654,
+          "ari_signal_only": 0.1520618539143396,
+          "clusters": 43,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8507613540775196,
+          "ari_signal_only": 0.9547724857742493,
+          "clusters": 9,
+          "noise": 27
+        },
+        "hdbscan": {
+          "ari": 0.8803509812641465,
+          "ari_signal_only": 0.9850489111408509,
+          "clusters": 4,
+          "noise": 28
+        }
+      }
+    },
+    {
+      "seed": 1008,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8516389813031924,
+          "ari_signal_only": 0.9798508012150262,
+          "clusters": 4,
+          "noise": 18
+        },
+        "hodge_15": {
+          "ari": 0.11836841643378908,
+          "ari_signal_only": 0.12368655519958788,
+          "clusters": 52,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.855370957976454,
+          "ari_signal_only": 0.9900378366817785,
+          "clusters": 5,
+          "noise": 9
+        },
+        "hdbscan": {
+          "ari": 0.832745429087812,
+          "ari_signal_only": 0.9500038123496373,
+          "clusters": 4,
+          "noise": 33
+        }
+      }
+    },
+    {
+      "seed": 1009,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8110774931408969,
+          "ari_signal_only": 0.9217436907260599,
+          "clusters": 5,
+          "noise": 18
+        },
+        "hodge_15": {
+          "ari": 0.15016708674894383,
+          "ari_signal_only": 0.16021925209480062,
+          "clusters": 43,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8360201649733199,
+          "ari_signal_only": 0.9459723296501453,
+          "clusters": 10,
+          "noise": 13
+        },
+        "hdbscan": {
+          "ari": 0.8292086675002486,
+          "ari_signal_only": 0.9364312407987618,
+          "clusters": 4,
+          "noise": 43
+        }
+      }
+    },
+    {
+      "seed": 1010,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.7940093093626751,
+          "ari_signal_only": 0.9079353013414357,
+          "clusters": 5,
+          "noise": 20
+        },
+        "hodge_15": {
+          "ari": 0.14921331420385275,
+          "ari_signal_only": 0.1564525664527622,
+          "clusters": 44,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8494737299024949,
+          "ari_signal_only": 0.9772989042285978,
+          "clusters": 6,
+          "noise": 15
+        },
+        "hdbscan": {
+          "ari": 0.8182000118361549,
+          "ari_signal_only": 0.9411909216187556,
+          "clusters": 4,
+          "noise": 34
+        }
+      }
+    },
+    {
+      "seed": 1011,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8557972188760138,
+          "ari_signal_only": 0.9804097510653982,
+          "clusters": 4,
+          "noise": 20
+        },
+        "hodge_15": {
+          "ari": 0.1242226987706399,
+          "ari_signal_only": 0.1314011995141231,
+          "clusters": 51,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8687390646902663,
+          "ari_signal_only": 0.9803314354074685,
+          "clusters": 10,
+          "noise": 8
+        },
+        "hdbscan": {
+          "ari": 0.8430724806394684,
+          "ari_signal_only": 0.9516928310882192,
+          "clusters": 4,
+          "noise": 39
+        }
+      }
+    },
+    {
+      "seed": 1012,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8292909845982906,
+          "ari_signal_only": 0.949667804362382,
+          "clusters": 5,
+          "noise": 19
+        },
+        "hodge_15": {
+          "ari": 0.14752767383972723,
+          "ari_signal_only": 0.1552308898962023,
+          "clusters": 44,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8605598181018217,
+          "ari_signal_only": 0.9801633542874297,
+          "clusters": 9,
+          "noise": 8
+        },
+        "hdbscan": {
+          "ari": 0.8466416559014134,
+          "ari_signal_only": 0.9568017366765563,
+          "clusters": 4,
+          "noise": 36
+        }
+      }
+    },
+    {
+      "seed": 1013,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.7059516219341029,
+          "ari_signal_only": 0.8036945666467196,
+          "clusters": 7,
+          "noise": 19
+        },
+        "hodge_15": {
+          "ari": 0.12825246676052837,
+          "ari_signal_only": 0.13625766879568918,
+          "clusters": 50,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8549088047936897,
+          "ari_signal_only": 0.9752539332987809,
+          "clusters": 10,
+          "noise": 10
+        },
+        "hdbscan": {
+          "ari": 0.8236318284577305,
+          "ari_signal_only": 0.9347656086745015,
+          "clusters": 4,
+          "noise": 43
+        }
+      }
+    },
+    {
+      "seed": 1014,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.5133693133572628,
+          "ari_signal_only": 0.5653481795145425,
+          "clusters": 9,
+          "noise": 22
+        },
+        "hodge_15": {
+          "ari": 0.17528324107295723,
+          "ari_signal_only": 0.1824152770107231,
+          "clusters": 40,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8415761243046167,
+          "ari_signal_only": 0.9530382199651846,
+          "clusters": 11,
+          "noise": 11
+        },
+        "hdbscan": {
+          "ari": 0.8508879672029642,
+          "ari_signal_only": 0.9590942871367677,
+          "clusters": 4,
+          "noise": 36
+        }
+      }
+    },
+    {
+      "seed": 1015,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.6873281151217858,
+          "ari_signal_only": 0.7741741968552635,
+          "clusters": 7,
+          "noise": 22
+        },
+        "hodge_15": {
+          "ari": 0.12983418954707254,
+          "ari_signal_only": 0.13746263108198725,
+          "clusters": 49,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8710687881522385,
+          "ari_signal_only": 0.985195194475654,
+          "clusters": 10,
+          "noise": 6
+        },
+        "hdbscan": {
+          "ari": 0.8467957619701884,
+          "ari_signal_only": 0.9590942871367677,
+          "clusters": 4,
+          "noise": 34
+        }
+      }
+    },
+    {
+      "seed": 1016,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8411298136947088,
+          "ari_signal_only": 0.972066032034824,
+          "clusters": 4,
+          "noise": 19
+        },
+        "hodge_15": {
+          "ari": 0.13460986126439048,
+          "ari_signal_only": 0.1428147174492941,
+          "clusters": 44,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8426044827363749,
+          "ari_signal_only": 0.9651621251194623,
+          "clusters": 8,
+          "noise": 14
+        },
+        "hdbscan": {
+          "ari": 0.8259067063483782,
+          "ari_signal_only": 0.940962201623092,
+          "clusters": 4,
+          "noise": 39
+        }
+      }
+    },
+    {
+      "seed": 1017,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.7893445683016869,
+          "ari_signal_only": 0.896113409039633,
+          "clusters": 5,
+          "noise": 19
+        },
+        "hodge_15": {
+          "ari": 0.12813192643741905,
+          "ari_signal_only": 0.13559413300622852,
+          "clusters": 51,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8600684667873517,
+          "ari_signal_only": 0.9727287180148882,
+          "clusters": 11,
+          "noise": 12
+        },
+        "hdbscan": {
+          "ari": 0.8507075330114557,
+          "ari_signal_only": 0.9669045481245628,
+          "clusters": 4,
+          "noise": 29
+        }
+      }
+    },
+    {
+      "seed": 1018,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.8772948463884768,
+          "ari_signal_only": 0.9950402352538495,
+          "clusters": 4,
+          "noise": 18
+        },
+        "hodge_15": {
+          "ari": 0.11591365936244508,
+          "ari_signal_only": 0.12233699257585884,
+          "clusters": 50,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8285189530233019,
+          "ari_signal_only": 0.9528146252795183,
+          "clusters": 9,
+          "noise": 11
+        },
+        "hdbscan": {
+          "ari": 0.8277712557166094,
+          "ari_signal_only": 0.9407942678595113,
+          "clusters": 4,
+          "noise": 38
+        }
+      }
+    },
+    {
+      "seed": 1019,
+      "scores": {
+        "hodge_44": {
+          "ari": 0.7613188176109256,
+          "ari_signal_only": 0.8623363503286201,
+          "clusters": 6,
+          "noise": 21
+        },
+        "hodge_15": {
+          "ari": 0.13622386471849324,
+          "ari_signal_only": 0.14455288232010544,
+          "clusters": 47,
+          "noise": 0
+        },
+        "rbl": {
+          "ari": 0.8453040208851594,
+          "ari_signal_only": 0.9777012627340013,
+          "clusters": 8,
+          "noise": 8
+        },
+        "hdbscan": {
+          "ari": 0.8317546693806543,
+          "ari_signal_only": 0.9378190659116871,
+          "clusters": 4,
+          "noise": 45
+        }
+      }
+    }
+  ],
+  "summary": {
+    "hodge_44": {
+      "mean_ari": 0.7760272639701277,
+      "median_ari": 0.801278821713708,
+      "min_ari": 0.5133693133572628,
+      "max_ari": 0.8773348086821029,
+      "mean_ari_signal_only": 0.8805643162406116,
+      "median_clusters": 5.0,
+      "median_noise": 20.0
+    },
+    "hodge_15": {
+      "mean_ari": 0.13876017747577343,
+      "median_ari": 0.1357926523402961,
+      "min_ari": 0.11591365936244508,
+      "max_ari": 0.17528324107295723,
+      "mean_ari_signal_only": 0.1466046576073467,
+      "median_clusters": 47.0,
+      "median_noise": 0.0
+    },
+    "rbl": {
+      "mean_ari": 0.8509707899449336,
+      "median_ari": 0.8528350794356047,
+      "min_ari": 0.8116527766810039,
+      "max_ari": 0.8710687881522385,
+      "mean_ari_signal_only": 0.9693529531761231,
+      "median_clusters": 9.0,
+      "median_noise": 11.0
+    },
+    "hdbscan": {
+      "mean_ari": 0.8401410755554879,
+      "median_ari": 0.8435170343997462,
+      "min_ari": 0.8182000118361549,
+      "max_ari": 0.8803509812641465,
+      "mean_ari_signal_only": 0.9506611726677642,
+      "median_clusters": 4.0,
+      "median_noise": 36.5
+    }
+  }
+}

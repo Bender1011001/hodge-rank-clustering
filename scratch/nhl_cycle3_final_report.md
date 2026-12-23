@@ -28,8 +28,8 @@ Matched controls did not match or beat the selected yield within the frozen one-
 
 ### Written or updated in this reporting step
 
-- [`scratch/nhl_cycle3_final_report.md`](scratch/nhl_cycle3_final_report.md)
-- [`context.md`](../context.md)
+- [`scratch/nhl_cycle3_final_report.md`](nhl_cycle3_final_report.md)
+- unpublished project notes
 
 ### Cycle 3 evidence inspected or relied on
 
@@ -40,7 +40,7 @@ Matched controls did not match or beat the selected yield within the frozen one-
 - [`scratch/test_nhl_cycle3_diagnostics.py`](test_nhl_cycle3_diagnostics.py)
 - [`scratch/nhl_cycle3_diagnostic_results.json`](nhl_cycle3_diagnostic_results.json)
 - [`scratch/nhl_cycle3_experiment_report.md`](nhl_cycle3_experiment_report.md)
-- [`context.md`](../context.md)
+- unpublished project notes
 
 ## 5. Commands/checks run
 

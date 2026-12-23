@@ -1,0 +1,26 @@
+name: Clustering checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-benchmark.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/autoresearch_loop.py --trials 1 --json
+      - run: node --check site/comparison.js && node --check site/app.js

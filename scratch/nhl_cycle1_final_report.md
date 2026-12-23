@@ -12,22 +12,22 @@ Decision: **downgrade and report**. Do **not** claim a live betting bot, sportsb
 
 ## 3. What was done
 
-- Reviewed the stored strict NHL artifact, which reports 474 bets, 55.70% wins, +5.03% yield, and 20.52% max drawdown in [`site/data/hodge_real_sportsbook_agent_nhl_strict.json`](site/data/hodge_real_sportsbook_agent_nhl_strict.json:45).
-- Reviewed the canonical NHL market-residual validation, which selected thresholds only on tune and then lost on untouched test: tune -3.56% and test -1.77% in [`site/data/hodge_market_residual_strategy_nhl.json`](site/data/hodge_market_residual_strategy_nhl.json:64) and [`site/data/hodge_market_residual_strategy_nhl.json`](site/data/hodge_market_residual_strategy_nhl.json:383).
-- Reviewed two new alternate NHL residual split smoke tests, both negative on untouched tests: [`scratch/hodge_market_residual_strategy_nhl_split50_25.json`](scratch/hodge_market_residual_strategy_nhl_split50_25.json:383) and [`scratch/hodge_market_residual_strategy_nhl_split70_15.json`](scratch/hodge_market_residual_strategy_nhl_split70_15.json:410).
-- Reviewed scratch-only data-integrity, slippage, era-contribution, and same-window baseline checks in [`scratch/nhl_edge_supplemental_audit.md`](scratch/nhl_edge_supplemental_audit.md:5).
-- Reviewed the experiment report and result-critic verdict preserved in [`scratch/nhl_cycle1_experiment_report.md`](scratch/nhl_cycle1_experiment_report.md:107) and [`context.md`](context.md:84).
+- Reviewed the stored strict NHL artifact, which reports 474 bets, 55.70% wins, +5.03% yield, and 20.52% max drawdown in [`site/data/hodge_real_sportsbook_agent_nhl_strict.json`](../site/data/hodge_real_sportsbook_agent_nhl_strict.json#L45).
+- Reviewed the canonical NHL market-residual validation, which selected thresholds only on tune and then lost on untouched test: tune -3.56% and test -1.77% in [`site/data/hodge_market_residual_strategy_nhl.json`](../site/data/hodge_market_residual_strategy_nhl.json#L64) and [`site/data/hodge_market_residual_strategy_nhl.json`](../site/data/hodge_market_residual_strategy_nhl.json#L383).
+- Reviewed two new alternate NHL residual split smoke tests, both negative on untouched tests: [`scratch/hodge_market_residual_strategy_nhl_split50_25.json`](hodge_market_residual_strategy_nhl_split50_25.json#L383) and [`scratch/hodge_market_residual_strategy_nhl_split70_15.json`](hodge_market_residual_strategy_nhl_split70_15.json#L410).
+- Reviewed scratch-only data-integrity, slippage, era-contribution, and same-window baseline checks in [`scratch/nhl_edge_supplemental_audit.md`](nhl_edge_supplemental_audit.md#L5).
+- Reviewed the experiment report and result-critic verdict preserved in [`scratch/nhl_cycle1_experiment_report.md`](nhl_cycle1_experiment_report.md#L107) and unpublished project notes.
 
 ## 4. Commands/checks run
 
-Commands run during the experiment cycle, as recorded in [`scratch/nhl_cycle1_experiment_report.md`](nhl_cycle1_experiment_report.md:38):
+Commands run during the experiment cycle, as recorded in [`scratch/nhl_cycle1_experiment_report.md`](nhl_cycle1_experiment_report.md#L38):
 
 | Purpose | Command or check | Output artifact |
 |---|---|---|
-| Alternate residual split smoke test | python [`scripts/hodge_market_residual_strategy.py`](scripts/hodge_market_residual_strategy.py) --sports NHL --train-frac 0.50 --tune-frac 0.25 --output [`scratch/hodge_market_residual_strategy_nhl_split50_25.json`](scratch/hodge_market_residual_strategy_nhl_split50_25.json) | [`scratch/hodge_market_residual_strategy_nhl_split50_25.json`](scratch/hodge_market_residual_strategy_nhl_split50_25.json) |
-| Alternate residual split smoke test | python [`scripts/hodge_market_residual_strategy.py`](scripts/hodge_market_residual_strategy.py) --sports NHL --train-frac 0.70 --tune-frac 0.15 --output [`scratch/hodge_market_residual_strategy_nhl_split70_15.json`](scratch/hodge_market_residual_strategy_nhl_split70_15.json) | [`scratch/hodge_market_residual_strategy_nhl_split70_15.json`](scratch/hodge_market_residual_strategy_nhl_split70_15.json) |
-| Supplemental audit | python [`scratch/nhl_edge_supplemental_audit.py`](scratch/nhl_edge_supplemental_audit.py) | [`scratch/nhl_edge_supplemental_audit.md`](scratch/nhl_edge_supplemental_audit.md), [`scratch/nhl_edge_supplemental_audit.json`](scratch/nhl_edge_supplemental_audit.json) |
-| Syntax check | python -m compileall [`scratch/nhl_edge_supplemental_audit.py`](scratch/nhl_edge_supplemental_audit.py) | Completed per [`scratch/nhl_cycle1_experiment_report.md`](scratch/nhl_cycle1_experiment_report.md:40) |
+| Alternate residual split smoke test | python [`scripts/hodge_market_residual_strategy.py`](../scripts/hodge_market_residual_strategy.py) --sports NHL --train-frac 0.50 --tune-frac 0.25 --output [`scratch/hodge_market_residual_strategy_nhl_split50_25.json`](hodge_market_residual_strategy_nhl_split50_25.json) | [`scratch/hodge_market_residual_strategy_nhl_split50_25.json`](hodge_market_residual_strategy_nhl_split50_25.json) |
+| Alternate residual split smoke test | python [`scripts/hodge_market_residual_strategy.py`](../scripts/hodge_market_residual_strategy.py) --sports NHL --train-frac 0.70 --tune-frac 0.15 --output [`scratch/hodge_market_residual_strategy_nhl_split70_15.json`](hodge_market_residual_strategy_nhl_split70_15.json) | [`scratch/hodge_market_residual_strategy_nhl_split70_15.json`](hodge_market_residual_strategy_nhl_split70_15.json) |
+| Supplemental audit | python [`scratch/nhl_edge_supplemental_audit.py`](nhl_edge_supplemental_audit.py) | [`scratch/nhl_edge_supplemental_audit.md`](nhl_edge_supplemental_audit.md), [`scratch/nhl_edge_supplemental_audit.json`](nhl_edge_supplemental_audit.json) |
+| Syntax check | python -m compileall [`scratch/nhl_edge_supplemental_audit.py`](nhl_edge_supplemental_audit.py) | Completed per [`scratch/nhl_cycle1_experiment_report.md`](nhl_cycle1_experiment_report.md#L40) |
 
 No live sportsbook execution, live line scrape, or timestamped odds replay was run.
 
@@ -35,14 +35,14 @@ No live sportsbook execution, live line scrape, or timestamped odds replay was r
 
 | Evidence item | Artifact | Result | Interpretation |
 |---|---|---|---|
-| Stored strict NHL historical strategy | [`site/data/hodge_real_sportsbook_agent_nhl_strict.json`](site/data/hodge_real_sportsbook_agent_nhl_strict.json:45) | 474 bets, 55.70% wins, +5.03% yield, 20.52% max drawdown | Confirmed positive historical pocket. Not enough by itself because thresholds/selection were discovered post hoc. |
-| Canonical residual validation | [`site/data/hodge_market_residual_strategy_nhl.json`](site/data/hodge_market_residual_strategy_nhl.json:383) | Tune -3.56%; untouched test 940 bets, -1.77% yield, 27.72% max drawdown | Contradicts a stable out-of-time residual edge. |
-| Alternate split 50/25 | [`scratch/hodge_market_residual_strategy_nhl_split50_25.json`](scratch/hodge_market_residual_strategy_nhl_split50_25.json:383) | Tune 657 bets, -1.43%; untouched test 1,185 bets, -4.03% yield, 34.91% max drawdown | Strong negative replication under another chronological split. |
-| Alternate split 70/15 | [`scratch/hodge_market_residual_strategy_nhl_split70_15.json`](scratch/hodge_market_residual_strategy_nhl_split70_15.json:410) | Tune 630 bets, -6.43%; untouched test 717 bets, -1.76% yield, 26.08% max drawdown | Negative replication; no split rescue. |
-| Odds quarantine and bet matching | [`scratch/nhl_edge_supplemental_audit.md`](scratch/nhl_edge_supplemental_audit.md:13) | 11,303 NHL rows; zero duplicate date/team keys; 474/474 strict bets matched | Data integrity looks mostly clean; does not explain away the positive stored result. |
-| Slippage haircuts | [`scratch/nhl_edge_supplemental_audit.md`](scratch/nhl_edge_supplemental_audit.md:57) | Stored strict yield falls from +5.03% to +3.86%, +2.70%, +1.53% under 1%, 2%, 3% odds haircuts | Slippage weakens but does not erase stored profit; executability remains unresolved. |
-| Era contribution | [`scratch/nhl_edge_supplemental_audit.md`](scratch/nhl_edge_supplemental_audit.md:68) | 2013-2016 -7.80%; 2017-2019 +13.41%; 2020-2022 +13.35% | Profit is regime-concentrated after the early period. |
-| Same-window baselines | [`scratch/nhl_edge_supplemental_audit.md`](scratch/nhl_edge_supplemental_audit.md:76) | Market favorite -3.45%; market underdog -3.97%; always home +0.35%; stored Hodge +5.03% | Simple baselines on the same games do not reproduce the stored profit. |
+| Stored strict NHL historical strategy | [`site/data/hodge_real_sportsbook_agent_nhl_strict.json`](../site/data/hodge_real_sportsbook_agent_nhl_strict.json#L45) | 474 bets, 55.70% wins, +5.03% yield, 20.52% max drawdown | Confirmed positive historical pocket. Not enough by itself because thresholds/selection were discovered post hoc. |
+| Canonical residual validation | [`site/data/hodge_market_residual_strategy_nhl.json`](../site/data/hodge_market_residual_strategy_nhl.json#L383) | Tune -3.56%; untouched test 940 bets, -1.77% yield, 27.72% max drawdown | Contradicts a stable out-of-time residual edge. |
+| Alternate split 50/25 | [`scratch/hodge_market_residual_strategy_nhl_split50_25.json`](hodge_market_residual_strategy_nhl_split50_25.json#L383) | Tune 657 bets, -1.43%; untouched test 1,185 bets, -4.03% yield, 34.91% max drawdown | Strong negative replication under another chronological split. |
+| Alternate split 70/15 | [`scratch/hodge_market_residual_strategy_nhl_split70_15.json`](hodge_market_residual_strategy_nhl_split70_15.json#L410) | Tune 630 bets, -6.43%; untouched test 717 bets, -1.76% yield, 26.08% max drawdown | Negative replication; no split rescue. |
+| Odds quarantine and bet matching | [`scratch/nhl_edge_supplemental_audit.md`](nhl_edge_supplemental_audit.md#L13) | 11,303 NHL rows; zero duplicate date/team keys; 474/474 strict bets matched | Data integrity looks mostly clean; does not explain away the positive stored result. |
+| Slippage haircuts | [`scratch/nhl_edge_supplemental_audit.md`](nhl_edge_supplemental_audit.md#L57) | Stored strict yield falls from +5.03% to +3.86%, +2.70%, +1.53% under 1%, 2%, 3% odds haircuts | Slippage weakens but does not erase stored profit; executability remains unresolved. |
+| Era contribution | [`scratch/nhl_edge_supplemental_audit.md`](nhl_edge_supplemental_audit.md#L68) | 2013-2016 -7.80%; 2017-2019 +13.41%; 2020-2022 +13.35% | Profit is regime-concentrated after the early period. |
+| Same-window baselines | [`scratch/nhl_edge_supplemental_audit.md`](nhl_edge_supplemental_audit.md#L76) | Market favorite -3.45%; market underdog -3.97%; always home +0.35%; stored Hodge +5.03% | Simple baselines on the same games do not reproduce the stored profit. |
 
 ## 6. Hypothesis verdicts H1-H7
 
@@ -94,7 +94,7 @@ The negative residual validations are direct and repeated across three chronolog
 - Leave-era-out refit was not run.
 - Market-only versus Hodge+market calibration and incremental lift by fold were not run.
 - Timestamped archived odds availability and live execution realism remain blocked/unknown.
-- The report did not overwrite generated [`site/data/`](site/data/) strategy artifacts.
+- The report did not overwrite generated [`site/data/`](../site/data) strategy artifacts.
 
 ## 12. Next-cycle seed objective
 
